@@ -1,27 +1,24 @@
-# Fernando Silva da Luz — Portfolio
+# Fernando Silva da Luz · Portfolio
 
-Trilingual portfolio and résumé site for Fernando Silva da Luz, a senior software engineer based in Montréal. The portfolio covers C++/Qt medical software, Python applied AI and computer vision, developer tools, and Unity products.
+**Explore my engineering work in English, French or Brazilian Portuguese.** The site brings together C++ and Qt applications, applied AI, computer vision, developer tools and Unity projects. You can download a résumé tailored to software, Unity or game development.
 
-## Structure
+**[Open the portfolio](https://fernandosluz.github.io/)** · [View projects](https://fernandosluz.github.io/#projects) · [Choose a résumé](https://fernandosluz.github.io/#resume)
 
-```text
-index.html                    # HTML, CSS, JavaScript and translations
-generate_resumes.py           # Source for the résumé PDFs
-assets/resumes/               # 3 role variants × 3 languages
-  Fernando_Silva_da_Luz_GameDev_EN.pdf
-  Fernando_Silva_da_Luz_GameDev_FR.pdf
-  Fernando_Silva_da_Luz_GameDev_PT-BR.pdf
-  Fernando_Silva_da_Luz_UnityDev_EN.pdf
-  Fernando_Silva_da_Luz_UnityDev_FR.pdf
-  Fernando_Silva_da_Luz_UnityDev_PT-BR.pdf
-  Fernando_Silva_da_Luz_SoftwareDev_EN.pdf
-  Fernando_Silva_da_Luz_SoftwareDev_FR.pdf
-  Fernando_Silva_da_Luz_SoftwareDev_PT-BR.pdf
-.nojekyll                     # Serve the static files directly
-README.md
-```
+<a href="https://buymeacoffee.com/fernandosluz"><img src=".github/buy-me-a-coffee.png" alt="Buy Me a Coffee" width="154" align="middle"></a>
 
-The site uses vanilla HTML, CSS and JavaScript, with no build step. Fonts load from Google Fonts and fall back to system fonts.
+[![The portfolio opens with an introduction, two links to projects and résumés, and a language switcher in the upper right.](.github/portfolio.png)](https://fernandosluz.github.io/)
+
+## Download a résumé
+
+**Software developer** · [English](assets/resumes/Fernando_Silva_da_Luz_SoftwareDev_EN.pdf) · [Français](assets/resumes/Fernando_Silva_da_Luz_SoftwareDev_FR.pdf) · [Português](assets/resumes/Fernando_Silva_da_Luz_SoftwareDev_PT-BR.pdf)
+
+**Unity developer** · [English](assets/resumes/Fernando_Silva_da_Luz_UnityDev_EN.pdf) · [Français](assets/resumes/Fernando_Silva_da_Luz_UnityDev_FR.pdf) · [Português](assets/resumes/Fernando_Silva_da_Luz_UnityDev_PT-BR.pdf)
+
+**Game developer** · [English](assets/resumes/Fernando_Silva_da_Luz_GameDev_EN.pdf) · [Français](assets/resumes/Fernando_Silva_da_Luz_GameDev_FR.pdf) · [Português](assets/resumes/Fernando_Silva_da_Luz_GameDev_PT-BR.pdf)
+
+## Site files
+
+The site runs directly from [index.html](index.html), including the styles, scripts and translations. [generate_resumes.py](generate_resumes.py) produces the nine [résumé PDFs](assets/resumes/). GitHub Pages serves the files as committed. Google Fonts has system font fallbacks.
 
 ## Run locally
 
