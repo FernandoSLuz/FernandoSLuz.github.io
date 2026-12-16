@@ -1,6 +1,6 @@
 # Fernando Silva da Luz · Portfolio
 
-**Explore my engineering work in English, French or Brazilian Portuguese.** Start with [the voice system I built for CrimeTrip](https://www.beyondgames.biz/38370/prologue-xr-used-conversational-ai-tech-to-create-the-heist-of-the-century-game/), [my Hermes bug reproduction](https://github.com/NousResearch/hermes-agent/pull/165672#issuecomment-7533973578) or [the AgentFare demo](https://github.com/FernandoSLuz/agentfare#try-it-in-10-seconds). The site also covers computer vision, local inference and Unity projects.
+**Explore my work in applied AI in English, French or Brazilian Portuguese.** Start with [my Hermes bug reproduction](https://github.com/NousResearch/hermes-agent/pull/165672#issuecomment-7533973578), [the kernel fix for NVIDIA GB10](https://github.com/omacom/omarchy-pkgs/pull/2090) or [the AgentFare demo](https://github.com/FernandoSLuz/agentfare#try-it-in-10-seconds). The site also covers model evaluation, computer vision and earlier work on mobile products.
 
 **[Open the portfolio](https://fernandosluz.github.io/)** · [View projects](https://fernandosluz.github.io/#projects) · [Choose a résumé](https://fernandosluz.github.io/#resume)
 

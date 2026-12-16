@@ -41,9 +41,9 @@ TITLES = {
         "ptbr": "Desenvolvedor de Software Sênior | Unity e Aplicações Interativas"
     },
     "SoftwareDev": {
-        "en": "Senior Software Engineer | Applied AI, Voice Agents & Inference",
-        "fr": "Développeur logiciel senior | IA appliquée, agents vocaux et inférence",
-        "ptbr": "Engenheiro de Software Sênior | IA aplicada, agentes de voz e inferência"
+        "en": "Senior Applied AI Engineer | LLM Infrastructure and Agent Orchestration",
+        "fr": "Développeur senior en IA appliquée | Infrastructure de LLM et orchestration",
+        "ptbr": "Engenheiro Sênior de IA Aplicada | Infraestrutura de LLMs e Orquestração"
     }
 }
 
@@ -59,9 +59,9 @@ PROFILES = {
         "ptbr": "Desenvolvo aplicações em Unity que conectam clientes C# a serviços em Python. Lancei o CrimeTrip para iOS e Android, criei experiências interativas para eventos e integrei o Unity a um aplicativo de captura em React Native. Tenho 16 anos em tecnologia, 12 como desenvolvedor de software."
     },
     "SoftwareDev": {
-        "en": "I build Python services for voice agents and run local models with vLLM on NVIDIA GB10. I shipped CrimeTrip’s voice backend in an iOS and Android app with 10,000+ installs. I operate 16 scheduled agents with MCP tools and human review. I have 16 years in technology, 12 as a software developer.",
-        "fr": "Je développe des services Python pour des agents vocaux et j’exécute des modèles locaux avec vLLM sur NVIDIA GB10. J’ai créé le service vocal de CrimeTrip, une application mobile installée plus de 10 000 fois. Je gère 16 agents planifiés avec des outils MCP et une validation humaine. Je travaille en technologie depuis 16 ans, dont 12 en développement logiciel.",
-        "ptbr": "Desenvolvo serviços em Python para agentes de voz e executo modelos locais com vLLM na NVIDIA GB10. Criei o serviço de voz do CrimeTrip, aplicativo para iOS e Android com mais de 10 mil instalações. Opero 16 agentes agendados com ferramentas MCP e revisão humana. Tenho 16 anos em tecnologia, 12 como desenvolvedor de software."
+        "en": "I operate 16 scheduled agents with human review checkpoints and serve local models with vLLM on NVIDIA GB10. I built an MCP server with 15 tools and a Python CLI for estimating agent costs. I have 16 years in technology, 12 as a software developer.",
+        "fr": "Je gère 16 agents à exécution planifiée avec validation humaine et je déploie des modèles en local avec vLLM sur NVIDIA GB10. J’ai créé un serveur MCP avec 15 outils et un outil Python pour estimer le coût des agents. Je travaille en technologie depuis 16 ans, dont 12 en développement logiciel.",
+        "ptbr": "Mantenho 16 agentes com execução agendada e revisão humana e sirvo modelos locais com vLLM em uma NVIDIA GB10. Criei um servidor MCP com 15 ferramentas e uma CLI em Python para estimar o custo dos agentes. Tenho 16 anos em tecnologia, 12 deles como desenvolvedor de software."
     }
 }
 
@@ -310,11 +310,18 @@ def build_story(role, lang, styles):
     labels = LABELS[lang]
     story = [para(NAME, styles["name"]), para(TITLES[role][lang], styles["title"])]
     contact = 'Montréal, Canada | <link href="mailto:fernandosilvadaluz@gmail.com" color="#2c5aa0">fernandosilvadaluz@gmail.com</link><br/><link href="https://www.linkedin.com/in/fernandosilvadaluz" color="#2c5aa0">linkedin.com/in/fernandosilvadaluz</link> | <link href="https://github.com/FernandoSLuz" color="#2c5aa0">github.com/FernandoSLuz</link> | <link href="https://fernandosluz.github.io" color="#2c5aa0">fernandosluz.github.io</link>'
-    contact += ' | <link href="https://www.beyondgames.biz/38370/prologue-xr-used-conversational-ai-tech-to-create-the-heist-of-the-century-game/" color="#2c5aa0">CrimeTrip · BeyondGames</link>'
+    if role == "SoftwareDev":
+        contact += ' | <link href="https://github.com/NousResearch/hermes-agent/pull/165672#issuecomment-7533973578" color="#2c5aa0">Hermes Agent</link>'
+    else:
+        contact += ' | <link href="https://www.beyondgames.biz/38370/prologue-xr-used-conversational-ai-tech-to-create-the-heist-of-the-century-game/" color="#2c5aa0">CrimeTrip · BeyondGames</link>'
     story += [Paragraph(contact, styles["contact"]), HRFlowable(width="100%", thickness=1.2, color=BLUE), section(labels["profile"], styles), para(PROFILES[role][lang], styles["body"]), section(labels["experience"], styles)]
     for item in EXPERIENCE[lang]:
         block = [para(item["company"], styles["job"]), para(f'{item["title"]} | {item["dates"]}', styles["company"])]
-        block += [Paragraph(escape(b), styles["bullet"], bulletText="•") for b in item["bullets"]]
+        for bullet in item["bullets"]:
+            content = escape(bullet)
+            if role == "SoftwareDev" and "CrimeTrip" in bullet:
+                content = content.replace("CrimeTrip", '<link href="https://www.beyondgames.biz/38370/prologue-xr-used-conversational-ai-tech-to-create-the-heist-of-the-century-game/" color="#2c5aa0">CrimeTrip</link>')
+            block.append(Paragraph(content, styles["bullet"], bulletText="•"))
         story += [KeepTogether(block), Spacer(1, 5)]
 
     story += [PageBreak(), para(NAME, styles["continuation"]), para(labels["continued"], styles["small"]), HRFlowable(width="100%", thickness=0.8, color=BLUE), section(labels["projects"], styles)]

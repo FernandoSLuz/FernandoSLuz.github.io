@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Fernando Silva da Luz · Senior Applied AI Engineer</title>
-<meta name="description" content="Fernando Silva da Luz, Senior Applied AI Engineer in Montréal. Voice agents, LLM inference and agent reliability. Explore shipped work, open-source code and my résumé." />
+<meta name="description" content="Fernando Silva da Luz, Senior Applied AI Engineer in Montréal. LLM infrastructure, agent orchestration and developer tools. Explore open-source contributions and download my résumé." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -122,7 +122,7 @@ details.more[open]>summary{margin-bottom:10px}
 #aiResume h3{margin-bottom:14px}
 #projects .card{display:flex;flex-direction:column}
 #projects .card .go{margin-top:auto}
-@media(min-width:821px){#projGrid{grid-template-columns:repeat(6,1fr)}#projGrid>.card{grid-column:span 2}#projGrid>.card:nth-child(n+4){grid-column:span 3}}
+@media(min-width:821px){#projGrid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:560px){#resGrid{grid-template-columns:repeat(2,1fr)}}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:4px 9px;background:rgba(255,255,255,.02)}
@@ -252,7 +252,7 @@ footer .hint{font-size:11px;opacity:.6;margin-top:6px}
           <div class="badge-row" id="heroBadges"></div>
           <h1><span data-i="hero.hi">Hi, I'm</span> <span class="grad">Fernando Silva da&nbsp;Luz</span></h1>
           <div class="type-line"><span id="typed">Senior Applied AI Engineer</span></div>
-          <p class="lead" data-i="hero.lead">I build voice agents and the infrastructure that runs them. I shipped CrimeTrip’s voice system on iOS and Android. The app reached 10,000+ installs. Today I work on local LLM inference, agent reliability and cost.</p>
+          <p class="lead" data-i="hero.lead">I build systems that run AI agents and local language models. I operate 16 scheduled agents, serve models with vLLM and build tools that help developers trace failures and understand costs.</p>
           <div class="cta-row">
             <a href="#projects" class="btn primary" data-i="hero.cta1">Explore AI projects</a>
             <a id="aiDownload" href="assets/resumes/Fernando_Silva_da_Luz_SoftwareDev_EN.pdf" download hreflang="en" class="btn ghost" data-i="hero.cta2">Applied AI résumé (PDF)</a>
@@ -260,14 +260,14 @@ footer .hint{font-size:11px;opacity:.6;margin-top:6px}
           <div class="stat-strip" id="stats"></div>
         </div>
         <aside class="hero-focus" aria-labelledby="focus-title">
-          <div class="kicker" id="focus-title" data-i="hero.focusKicker">Inside the work</div>
-          <a class="focus-item" href="https://www.beyondgames.biz/38370/prologue-xr-used-conversational-ai-tech-to-create-the-heist-of-the-century-game/">
-            <strong data-i="hero.focus1Title">CrimeTrip · Voice AI</strong>
-            <span data-i="hero.focus1Text">Players ask questions out loud. My backend checks the reply and speaks it in the character’s voice.</span>
-          </a>
+          <div class="kicker" id="focus-title" data-i="hero.focusKicker">Open-source work</div>
           <a class="focus-item" href="https://github.com/NousResearch/hermes-agent/pull/165672#issuecomment-7533973578">
-            <strong data-i="hero.focus2Title">Hermes · Model routing</strong>
-            <span data-i="hero.focus2Text">I reproduced a bug that made a metadata lookup switch the model serving live requests.</span>
+            <strong data-i="hero.focus1Title">Hermes · Model routing</strong>
+            <span data-i="hero.focus1Text">I reproduced a bug that made a metadata lookup switch the model serving live requests.</span>
+          </a>
+          <a class="focus-item" href="https://github.com/omacom/omarchy-pkgs/pull/2090">
+            <strong data-i="hero.focus2Title">NVIDIA GB10 · Linux kernel</strong>
+            <span data-i="hero.focus2Text">I tracked a stability problem across seven boots to a kernel write. Omarchy merged my fix.</span>
           </a>
           <a class="focus-item" href="https://github.com/FernandoSLuz/agentfare#try-it-in-10-seconds">
             <strong data-i="hero.focus3Title">AgentFare · Try the demo</strong>
@@ -286,7 +286,7 @@ footer .hint{font-size:11px;opacity:.6;margin-top:6px}
       <p class="sec-sub" data-i="proj.sub">Try a cost analysis on sample data, inspect the rules behind a model ranking or follow a bug from reproduction to fix.</p>
       <div class="proj-grid" id="projGrid"></div>
       <details class="more" id="otherProjects">
-        <summary data-i="proj.other">More work in games, XR and software</summary>
+        <summary data-i="proj.other">Earlier AI products, games and XR</summary>
         <div class="proj-grid" id="otherGrid"></div>
       </details>
     </div>
@@ -298,8 +298,8 @@ footer .hint{font-size:11px;opacity:.6;margin-top:6px}
       <span class="eyebrow" data-i="about.eyebrow">Background</span>
       <h2 class="sec-title" data-i="about.title">How I work on AI systems</h2>
       <div class="panel" style="font-size:16.5px;color:var(--text)">
-        <p data-i="about.p1" style="margin-top:0">When token usage jumped in CrimeTrip, I traced the requests, limited retries and tracked latency and cost. That’s the part of applied AI I enjoy most. What happens when a conversation takes an unexpected turn, a model changes or a request fails?</p>
-        <p data-i="about.p2" style="margin-bottom:0;color:var(--muted)">I run 16 scheduled agents and serve models locally with vLLM and llama-swap. I’ve worked in technology for 16 years, including 12 in software development, with computer vision since 2020 and LLMs since 2023. I hold a B.Sc. in Computer Science from FMU in Brazil.</p>
+        <p data-i="about.p1" style="margin-top:0">A metadata request once switched the active model on my llama-swap server. I reproduced the problem four times and proposed a regression test for Hermes Agent. The pull request author corrected the lookup order and added a test.</p>
+        <p data-i="about.p2" style="margin-bottom:0;color:var(--muted)">My work combines agent orchestration, model evaluation and inference on NVIDIA hardware. I’ve worked in technology for 16 years, including 12 in software development, with computer vision since 2020 and LLMs since 2023. I hold a B.Sc. in Computer Science from FMU in Brazil.</p>
       </div>
     </div>
   </section>
@@ -308,7 +308,7 @@ footer .hint{font-size:11px;opacity:.6;margin-top:6px}
   <section id="skills">
     <div class="wrap reveal">
       <span class="eyebrow" data-i="skills.eyebrow">Technical focus</span>
-      <h2 class="sec-title" data-i="skills.title">From voice input to model inference</h2>
+      <h2 class="sec-title" data-i="skills.title">AI systems and developer tools</h2>
       <p class="sec-sub" data-i="skills.sub">I use Python to build services and evaluate models, C++ for imaging software and TypeScript for developer tools.</p>
       <div class="skill-grid">
         <div class="panel skill">
@@ -330,7 +330,7 @@ footer .hint{font-size:11px;opacity:.6;margin-top:6px}
     <div class="wrap reveal">
       <span class="eyebrow" data-i="exp.eyebrow">Career</span>
       <h2 class="sec-title" data-i="exp.title">Experience</h2>
-      <p class="sec-sub" data-i="exp.sub">My work in applied AI spans voice conversations, medical imaging and computer vision on mobile devices.</p>
+      <p class="sec-sub" data-i="exp.sub">I’ve built software for medical imaging, mobile applications and computer vision.</p>
       <div class="timeline" id="timeline"></div>
     </div>
   </section>
@@ -350,7 +350,7 @@ footer .hint{font-size:11px;opacity:.6;margin-top:6px}
     <div class="wrap reveal">
       <span class="eyebrow" data-i="res.eyebrow">Choose a focus</span>
       <h2 class="sec-title" data-i="res.title">Applied AI résumé</h2>
-      <p class="sec-sub" data-i="res.sub">Download my résumé for voice AI, LLM infrastructure and developer tools.</p>
+      <p class="sec-sub" data-i="res.sub">Download my résumé for roles in LLM infrastructure, agent orchestration and developer tools.</p>
       <div id="aiResume"></div>
       <details class="more" id="otherResumes">
         <summary data-i="res.other">Game development and Unity résumés</summary>
@@ -364,7 +364,7 @@ footer .hint{font-size:11px;opacity:.6;margin-top:6px}
     <div class="wrap reveal contact">
       <span class="eyebrow" data-i="contact.eyebrow">Get in touch</span>
       <h2 class="big"><span data-i="contact.title">Hiring for</span> <span class="grad" data-i="contact.title2">applied AI?</span></h2>
-      <p class="sec-sub" style="margin:0 auto" data-i="contact.sub">I’m based in Montréal and open to senior roles in Canada and remote contracts with international teams. I’d love to hear what you’re building in voice AI, agent reliability or LLM infrastructure.</p>
+      <p class="sec-sub" style="margin:0 auto" data-i="contact.sub">I’m based in Montréal and open to senior roles in Canada and remote contracts with international teams. I’d love to hear how your team deploys models, automates workflows or evaluates agents.</p>
       <div class="social">
         <a href="mailto:fernandosilvadaluz@gmail.com">✉ <span>Email</span></a>
         <a href="https://www.linkedin.com/in/fernandosilvadaluz/" target="_blank" rel="noopener">in <span>LinkedIn</span></a>
@@ -377,7 +377,7 @@ footer .hint{font-size:11px;opacity:.6;margin-top:6px}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr"></span> Fernando Silva da Luz · <span class="arcade" style="font-size:9px;color:var(--muted)" data-i="footer.focus">Voice AI · LLM infrastructure</span></span>
+    <span>© <span id="yr"></span> Fernando Silva da Luz · <span class="arcade" style="font-size:9px;color:var(--muted)" data-i="footer.focus">Applied AI · LLM infrastructure</span></span>
     <div class="hint" data-i="footer.hint">psst… try the Konami code ↑↑↓↓←→←→BA</div>
   </div>
 </footer>
@@ -392,13 +392,13 @@ footer .hint{font-size:11px;opacity:.6;margin-top:6px}
 const RESUME_LANG = { en:"EN", fr:"FR", ptbr:"PT-BR" };
 const BARS = [
   {
-    "en": "Voice agents",
-    "fr": "Agents vocaux",
-    "ptbr": "Agentes de voz",
+    "en": "Agent orchestration",
+    "fr": "Orchestration d’agents",
+    "ptbr": "Orquestração de agentes",
     "yrs": {
-      "en": "Speech recognition, synthesis, retries",
-      "fr": "Reconnaissance, synthèse et reprises",
-      "ptbr": "Reconhecimento, síntese e retentativas"
+      "en": "MCP, scheduling, human review",
+      "fr": "MCP, planification et validation humaine",
+      "ptbr": "MCP, agendamentos e revisão humana"
     }
   },
   {
@@ -464,6 +464,7 @@ const BARS = [
 ];
 const STACK = [
   "Python",
+  "MCP",
   "FastAPI",
   "vLLM",
   "llama.cpp",
@@ -774,7 +775,7 @@ const PROJECTS = [
     }
   }
 ];
-const FEATURED_PROJECTS = ["CrimeTrip", "AgentFare", "AI-Pulse", "Hermes Agent", "NVIDIA GB10"];
+const FEATURED_PROJECTS = ["Hermes Agent", "AgentFare", "AI-Pulse", "NVIDIA GB10"];
 
 const AWARDS = [
   {p:"1st", g:1, n:"EIT Digital DeepHack — Olivetti", loc:{en:"Trento, Italy · 2019",fr:"Trente, Italie · 2019",ptbr:"Trento, Itália · 2019"}},
@@ -796,9 +797,9 @@ const RESUMES = [
       "ptbr": "Engenheiro de IA aplicada"
     },
     "s": {
-      "en": "Voice agents, local inference and developer tools.",
-      "fr": "Agents vocaux, inférence locale et outils de développement.",
-      "ptbr": "Agentes de voz, inferência local e ferramentas para desenvolvedores."
+      "en": "Agent workflows, local inference and developer tools.",
+      "fr": "Orchestration d’agents, inférence locale et outils de développement.",
+      "ptbr": "Orquestração de agentes, inferência local e ferramentas para desenvolvedores."
     }
   },
   {
@@ -835,7 +836,7 @@ const T = {
   "en": {
     "meta": {
       "title": "Fernando Silva da Luz · Senior Applied AI Engineer",
-      "description": "Fernando Silva da Luz, Senior Applied AI Engineer in Montréal. Voice agents, LLM inference and agent reliability. Explore shipped work, open-source code and my résumé."
+      "description": "Fernando Silva da Luz, Senior Applied AI Engineer in Montréal. LLM infrastructure, agent orchestration and developer tools. Explore open-source contributions and download my résumé."
     },
     "nav": {
       "about": "About",
@@ -848,7 +849,7 @@ const T = {
     },
     "hero": {
       "hi": "Hi, I'm",
-      "lead": "I build voice agents and the infrastructure that runs them. I shipped CrimeTrip’s voice system on iOS and Android. The app reached 10,000+ installs. Today I work on local LLM inference, agent reliability and cost.",
+      "lead": "I build systems that run AI agents and local language models. I operate 16 scheduled agents, serve models with vLLM and build tools that help developers trace failures and understand costs.",
       "cta1": "Explore AI projects",
       "cta2": "Applied AI résumé (PDF)",
       "badges": [
@@ -859,11 +860,11 @@ const T = {
       "typed": [
         "Senior Applied AI Engineer"
       ],
-      "focusKicker": "Inside the work",
-      "focus1Title": "CrimeTrip · Voice AI",
-      "focus1Text": "Players ask questions out loud. My backend checks the reply and speaks it in the character’s voice.",
-      "focus2Title": "Hermes · Model routing",
-      "focus2Text": "I reproduced a bug that made a metadata lookup switch the model serving live requests.",
+      "focusKicker": "Open-source work",
+      "focus1Title": "Hermes · Model routing",
+      "focus1Text": "I reproduced a bug that made a metadata lookup switch the model serving live requests.",
+      "focus2Title": "NVIDIA GB10 · Linux kernel",
+      "focus2Text": "I tracked a stability problem across seven boots to a kernel write. Omarchy merged my fix.",
       "focus3Title": "AgentFare · Try the demo",
       "focus3Text": "Explore the cost of 45 synthetic coding sessions without sharing your own logs."
     },
@@ -882,18 +883,18 @@ const T = {
       ],
       [
         "15",
-        "Voice profiles"
+        "Tools on my MCP server"
       ]
     ],
     "about": {
       "eyebrow": "Background",
       "title": "How I work on AI systems",
-      "p1": "When token usage jumped in CrimeTrip, I traced the requests, limited retries and tracked latency and cost. That’s the part of applied AI I enjoy most. What happens when a conversation takes an unexpected turn, a model changes or a request fails?",
-      "p2": "I run 16 scheduled agents and serve models locally with vLLM and llama-swap. I’ve worked in technology for 16 years, including 12 in software development, with computer vision since 2020 and LLMs since 2023. I hold a B.Sc. in Computer Science from FMU in Brazil."
+      "p1": "A metadata request once switched the active model on my llama-swap server. I reproduced the problem four times and proposed a regression test for Hermes Agent. The pull request author corrected the lookup order and added a test.",
+      "p2": "My work combines agent orchestration, model evaluation and inference on NVIDIA hardware. I’ve worked in technology for 16 years, including 12 in software development, with computer vision since 2020 and LLMs since 2023. I hold a B.Sc. in Computer Science from FMU in Brazil."
     },
     "skills": {
       "eyebrow": "Technical focus",
-      "title": "From voice input to model inference",
+      "title": "AI systems and developer tools",
       "sub": "I use Python to build services and evaluate models, C++ for imaging software and TypeScript for developer tools.",
       "core": "Areas of work",
       "stack": "Stack & tools",
@@ -902,13 +903,13 @@ const T = {
     "exp": {
       "eyebrow": "Career",
       "title": "Experience",
-      "sub": "My work in applied AI spans voice conversations, medical imaging and computer vision on mobile devices."
+      "sub": "I’ve built software for medical imaging, mobile applications and computer vision."
     },
     "proj": {
       "eyebrow": "Selected work",
       "title": "Applied AI in practice",
       "sub": "Try a cost analysis on sample data, inspect the rules behind a model ranking or follow a bug from reproduction to fix.",
-      "other": "More work in games, XR and software"
+      "other": "Earlier AI products, games and XR"
     },
     "awards": {
       "eyebrow": "Earlier projects",
@@ -918,7 +919,7 @@ const T = {
     "res": {
       "eyebrow": "Choose a focus",
       "title": "Applied AI résumé",
-      "sub": "Download my résumé for voice AI, LLM infrastructure and developer tools.",
+      "sub": "Download my résumé for roles in LLM infrastructure, agent orchestration and developer tools.",
       "dl": "Download",
       "other": "Game development and Unity résumés"
     },
@@ -926,12 +927,12 @@ const T = {
       "eyebrow": "Get in touch",
       "title": "Hiring for",
       "title2": "applied AI?",
-      "sub": "I’m based in Montréal and open to senior roles in Canada and remote contracts with international teams. I’d love to hear what you’re building in voice AI, agent reliability or LLM infrastructure.",
+      "sub": "I’m based in Montréal and open to senior roles in Canada and remote contracts with international teams. I’d love to hear how your team deploys models, automates workflows or evaluates agents.",
       "loc": "📍 Montréal, Canada"
     },
     "footer": {
       "hint": "psst… try the Konami code ↑↑↓↓←→←→BA",
-      "focus": "Voice AI · LLM infrastructure"
+      "focus": "Applied AI · LLM infrastructure"
     },
     "toast": {
       "a": "Achievement unlocked",
@@ -943,7 +944,7 @@ const T = {
   "fr": {
     "meta": {
       "title": "Fernando Silva da Luz · Développeur senior en IA appliquée",
-      "description": "Fernando Silva da Luz, développeur senior en IA appliquée à Montréal. Agents vocaux, inférence locale et fiabilité des agents. Projets, code libre et CV."
+      "description": "Fernando Silva da Luz, développeur senior en IA appliquée à Montréal. Infrastructure de LLM, orchestration d’agents et outils de développement. Contributions libres et CV."
     },
     "nav": {
       "about": "À propos",
@@ -956,7 +957,7 @@ const T = {
     },
     "hero": {
       "hi": "Bonjour, je suis",
-      "lead": "Je développe des agents vocaux et l’infrastructure qui les fait fonctionner. J’ai livré le système vocal de CrimeTrip sur iOS et Android. L’application a dépassé 10 000 installations. Aujourd’hui, je travaille sur l’inférence locale des LLM, la fiabilité des agents et leurs coûts.",
+      "lead": "Je développe des systèmes qui font fonctionner des agents d’IA et des modèles de langage locaux. Je gère 16 agents à exécution planifiée, déploie des modèles avec vLLM et crée des outils pour diagnostiquer les pannes et comprendre les coûts.",
       "cta1": "Voir les projets d’IA",
       "cta2": "CV en IA appliquée (PDF)",
       "badges": [
@@ -967,11 +968,11 @@ const T = {
       "typed": [
         "Développeur senior en IA appliquée"
       ],
-      "focusKicker": "Dans les coulisses",
-      "focus1Title": "CrimeTrip · IA vocale",
-      "focus1Text": "Le joueur pose sa question à voix haute. Mon service vérifie la réponse et la lit avec la voix du personnage.",
-      "focus2Title": "Hermes · Routage de modèles",
-      "focus2Text": "J’ai reproduit un bogue qui changeait le modèle en service lors de la lecture des métadonnées.",
+      "focusKicker": "Contributions libres",
+      "focus1Title": "Hermes · Routage de modèles",
+      "focus1Text": "J’ai reproduit un bogue qui changeait le modèle en service lors de la lecture des métadonnées.",
+      "focus2Title": "NVIDIA GB10 · Noyau Linux",
+      "focus2Text": "J’ai isolé une écriture du noyau qui causait une instabilité sur sept démarrages consécutifs. Omarchy a intégré mon correctif.",
       "focus3Title": "AgentFare · Essayer la démo",
       "focus3Text": "Estimez le coût de 45 sessions fictives de programmation sans partager vos journaux."
     },
@@ -990,18 +991,18 @@ const T = {
       ],
       [
         "15",
-        "Profils vocaux"
+        "Outils sur mon serveur MCP"
       ]
     ],
     "about": {
       "eyebrow": "Parcours",
       "title": "Comment je développe des systèmes d’IA",
-      "p1": "Quand la consommation de jetons a bondi dans CrimeTrip, j’ai examiné les requêtes, limité les nouvelles tentatives et suivi la latence et les coûts. C’est ce qui me passionne en IA appliquée. Que se passe-t-il quand la conversation dévie, qu’un modèle change ou qu’une requête échoue ?",
-      "p2": "J’exploite 16 agents à exécution planifiée et je sers des modèles localement avec vLLM et llama-swap. Sur mes 16 ans en technologie, j’en ai passé 12 en développement logiciel. Je travaille en vision par ordinateur depuis 2020 et avec les LLM depuis 2023. J’ai un baccalauréat en informatique de la FMU au Brésil."
+      "p1": "Sur mon serveur llama-swap, une simple lecture de métadonnées a changé le modèle qui traitait les requêtes en cours. J’ai reproduit le problème quatre fois et proposé un test de régression pour Hermes Agent. L’auteur de la contribution a corrigé l’ordre de recherche et ajouté un test.",
+      "p2": "Mon travail associe l’orchestration d’agents, l’évaluation de modèles et l’inférence sur du matériel NVIDIA. Sur mes 16 ans en technologie, j’en ai passé 12 en développement logiciel. Je travaille en vision par ordinateur depuis 2020 et avec les LLM depuis 2023. J’ai un baccalauréat en informatique de la FMU au Brésil."
     },
     "skills": {
       "eyebrow": "Domaines techniques",
-      "title": "De la voix à l’inférence",
+      "title": "Systèmes d’IA et outils de développement",
       "sub": "J’utilise Python pour les services et l’évaluation de modèles, C++ pour l’imagerie et TypeScript pour les outils de développement.",
       "core": "Domaines de travail",
       "stack": "Stack et outils",
@@ -1010,13 +1011,13 @@ const T = {
     "exp": {
       "eyebrow": "Parcours professionnel",
       "title": "Expérience",
-      "sub": "Mon travail en IA appliquée couvre les conversations vocales, l’imagerie médicale et la vision par ordinateur sur mobile."
+      "sub": "J’ai développé des logiciels d’imagerie médicale, des applications mobiles et des systèmes de vision par ordinateur."
     },
     "proj": {
       "eyebrow": "Sélection de travaux",
       "title": "L’IA appliquée en pratique",
       "sub": "Analysez les coûts avec des données fictives, examinez les règles de classement des modèles ou suivez le parcours d’un bogue jusqu’au correctif.",
-      "other": "Autres projets en jeux, en réalité étendue et en logiciel"
+      "other": "Autres produits d’IA, jeux et réalité étendue"
     },
     "awards": {
       "eyebrow": "Projets antérieurs",
@@ -1026,7 +1027,7 @@ const T = {
     "res": {
       "eyebrow": "Choisir un profil",
       "title": "CV en IA appliquée",
-      "sub": "Téléchargez mon CV pour les postes en IA vocale, en infrastructure de LLM et en outils de développement.",
+      "sub": "Téléchargez mon CV pour les postes en infrastructure de LLM, en orchestration d’agents et en outils de développement.",
       "dl": "Télécharger",
       "other": "CV en jeux vidéo et en développement Unity"
     },
@@ -1034,12 +1035,12 @@ const T = {
       "eyebrow": "Me joindre",
       "title": "Vous recrutez en",
       "title2": "IA appliquée ?",
-      "sub": "Je suis à Montréal et je m’intéresse aux postes seniors au Canada et aux mandats à distance avec des équipes internationales. Parlons de vos projets en IA vocale, en fiabilité des agents ou en infrastructure de LLM.",
+      "sub": "Je suis à Montréal et je m’intéresse aux postes seniors au Canada et aux mandats à distance avec des équipes internationales. Parlons de vos projets de déploiement de modèles, d’automatisation et d’évaluation d’agents.",
       "loc": "📍 Montréal, Canada"
     },
     "footer": {
       "hint": "psst… essayez le code Konami ↑↑↓↓←→←→BA",
-      "focus": "IA vocale · Infrastructure de LLM"
+      "focus": "IA appliquée · Infrastructure de LLM"
     },
     "toast": {
       "a": "Succès débloqué",
@@ -1051,7 +1052,7 @@ const T = {
   "ptbr": {
     "meta": {
       "title": "Fernando Silva da Luz · Engenheiro sênior de IA aplicada",
-      "description": "Fernando Silva da Luz, engenheiro sênior de IA aplicada em Montréal. Agentes de voz, inferência de LLMs e confiabilidade de agentes. Projetos, código e currículo."
+      "description": "Fernando Silva da Luz, engenheiro sênior de IA aplicada em Montréal. Infraestrutura de LLMs, orquestração de agentes e ferramentas para desenvolvedores. Projetos de código aberto e currículo."
     },
     "nav": {
       "about": "Sobre",
@@ -1064,7 +1065,7 @@ const T = {
     },
     "hero": {
       "hi": "Oi, eu sou o",
-      "lead": "Desenvolvo agentes de voz e a infraestrutura que os mantém em operação. Criei o sistema de voz do CrimeTrip para iOS e Android. O app passou de 10 mil instalações. Hoje trabalho com inferência local de LLMs, confiabilidade de agentes e custos.",
+      "lead": "Desenvolvo sistemas para executar agentes de IA e modelos de linguagem locais. Mantenho 16 agentes com execuções agendadas, uso vLLM para servir modelos e crio ferramentas para investigar falhas e entender custos.",
       "cta1": "Ver projetos de IA",
       "cta2": "Currículo de IA (PDF)",
       "badges": [
@@ -1075,11 +1076,11 @@ const T = {
       "typed": [
         "Engenheiro sênior de IA aplicada"
       ],
-      "focusKicker": "Por dentro dos projetos",
-      "focus1Title": "CrimeTrip · IA de voz",
-      "focus1Text": "O jogador faz a pergunta em voz alta. Meu serviço verifica a resposta e a reproduz na voz do personagem.",
-      "focus2Title": "Hermes · Roteamento de modelos",
-      "focus2Text": "Reproduzi uma falha em que uma consulta de metadados trocava o modelo que atendia às requisições.",
+      "focusKicker": "Código aberto",
+      "focus1Title": "Hermes · Roteamento de modelos",
+      "focus1Text": "Reproduzi uma falha em que uma consulta de metadados trocava o modelo que atendia às requisições.",
+      "focus2Title": "NVIDIA GB10 · Kernel Linux",
+      "focus2Text": "Isolei a causa de uma instabilidade em sete inicializações seguidas e corrigi uma escrita do kernel. O Omarchy incorporou minha correção.",
       "focus3Title": "AgentFare · Testar a demonstração",
       "focus3Text": "Explore o custo de 45 sessões fictícias de programação sem compartilhar seus dados."
     },
@@ -1098,18 +1099,18 @@ const T = {
       ],
       [
         "15",
-        "Perfis de voz"
+        "Ferramentas no meu servidor MCP"
       ]
     ],
     "about": {
       "eyebrow": "Trajetória",
       "title": "Como trabalho com sistemas de IA",
-      "p1": "Quando o consumo de tokens disparou no CrimeTrip, investiguei as requisições, limitei as novas tentativas e passei a acompanhar latência e custo. Essa é a parte da IA aplicada que mais me interessa. O que acontece quando uma conversa sai do roteiro, o modelo muda ou uma requisição falha?",
-      "p2": "Mantenho 16 agentes com execuções agendadas e rodo modelos localmente com vLLM e llama-swap. São 16 anos em tecnologia, 12 deles em desenvolvimento de software. Trabalho com visão computacional desde 2020 e com LLMs desde 2023. Sou bacharel em Ciência da Computação pela FMU."
+      "p1": "Uma consulta de metadados trocou o modelo em uso no meu servidor llama-swap. Reproduzi a falha quatro vezes e propus um teste de regressão para o Hermes Agent. O autor do pull request corrigiu a ordem da busca e incluiu um teste.",
+      "p2": "Meu trabalho combina orquestração de agentes, avaliação de modelos e inferência em hardware NVIDIA. São 16 anos em tecnologia, 12 deles em desenvolvimento de software. Trabalho com visão computacional desde 2020 e com LLMs desde 2023. Sou bacharel em Ciência da Computação pela FMU."
     },
     "skills": {
       "eyebrow": "Foco técnico",
-      "title": "Da voz à inferência",
+      "title": "Sistemas de IA e ferramentas de desenvolvimento",
       "sub": "Uso Python para criar serviços e avaliar modelos, C++ para processamento de imagens e TypeScript para ferramentas de desenvolvimento.",
       "core": "Áreas de atuação",
       "stack": "Stack e ferramentas",
@@ -1118,13 +1119,13 @@ const T = {
     "exp": {
       "eyebrow": "Carreira",
       "title": "Experiência",
-      "sub": "Minha experiência em IA aplicada inclui conversas por voz, imagens médicas e visão computacional em dispositivos móveis."
+      "sub": "Desenvolvi software para imagens médicas, aplicativos móveis e sistemas de visão computacional."
     },
     "proj": {
       "eyebrow": "Trabalhos selecionados",
       "title": "IA aplicada na prática",
       "sub": "Teste a análise de custos com dados fictícios, confira os critérios de comparação de modelos ou acompanhe uma falha da reprodução à correção.",
-      "other": "Outros projetos de jogos, XR e software"
+      "other": "Projetos anteriores de IA, jogos e XR"
     },
     "awards": {
       "eyebrow": "Projetos anteriores",
@@ -1134,7 +1135,7 @@ const T = {
     "res": {
       "eyebrow": "Escolha um foco",
       "title": "Currículo de IA aplicada",
-      "sub": "Baixe meu currículo para vagas de IA de voz, infraestrutura de LLMs e ferramentas de desenvolvimento.",
+      "sub": "Baixe meu currículo para vagas de infraestrutura de LLMs, orquestração de agentes e ferramentas de desenvolvimento.",
       "dl": "Baixar",
       "other": "Currículos de jogos e Unity"
     },
@@ -1142,12 +1143,12 @@ const T = {
       "eyebrow": "Contato",
       "title": "Seu time trabalha com",
       "title2": "IA aplicada?",
-      "sub": "Moro em Montréal e tenho interesse em posições sênior no Canadá e contratos remotos com equipes internacionais. Vamos conversar sobre o que vocês estão construindo em voz, confiabilidade de agentes ou infraestrutura de LLMs.",
+      "sub": "Moro em Montréal e tenho interesse em posições sênior no Canadá e contratos remotos com equipes internacionais. Vamos conversar sobre como seu time coloca modelos em produção, automatiza processos ou avalia agentes.",
       "loc": "📍 Montréal, Canada"
     },
     "footer": {
       "hint": "psiu… tente o código Konami ↑↑↓↓←→←→BA",
-      "focus": "IA de voz · Infraestrutura de LLMs"
+      "focus": "IA aplicada · Infraestrutura de LLMs"
     },
     "toast": {
       "a": "Conquista desbloqueada",
