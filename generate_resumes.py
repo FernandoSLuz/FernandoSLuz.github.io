@@ -28,47 +28,77 @@ BLUE = colors.HexColor("#2c5aa0")
 INK = colors.HexColor("#1a1a1a")
 MUTED = colors.HexColor("#555555")
 
-# Keep specialized tenure separate from the user's 13+ years in software.
+# Keep specialized tenure separate from total years in technology.
 TITLES = {
     "GameDev": {
         "en": "Senior Software Engineer | Game Development",
         "fr": "Développeur logiciel senior | Développement de jeux",
-        "ptbr": "Desenvolvedor de Software Sênior | Jogos",
+        "ptbr": "Desenvolvedor de Software Sênior | Jogos"
     },
     "UnityDev": {
         "en": "Senior Software Engineer | Unity & Interactive Applications",
         "fr": "Développeur logiciel senior | Unity et applications interactives",
-        "ptbr": "Desenvolvedor de Software Sênior | Unity e Aplicações Interativas",
+        "ptbr": "Desenvolvedor de Software Sênior | Unity e Aplicações Interativas"
     },
     "SoftwareDev": {
-        "en": "Senior Software Engineer | Applied AI & Product Engineering",
-        "fr": "Développeur logiciel senior | IA appliquée et produits logiciels",
-        "ptbr": "Desenvolvedor de Software Sênior | IA Aplicada e Produtos",
-    },
+        "en": "Senior Software Engineer | Applied AI, Voice Agents & Inference",
+        "fr": "Développeur logiciel senior | IA appliquée, agents vocaux et inférence",
+        "ptbr": "Engenheiro de Software Sênior | IA aplicada, agentes de voz e inferência"
+    }
 }
 
 PROFILES = {
     "GameDev": {
-        "en": "Software engineer with 13+ years across medical software, computer vision, AR and games. Took CrimeTrip from prototype to Android and iOS release, including a shipped voice-based LLM feature. Developing VEKARRA, a solo Unity tactical roguelite, and currently building C++/Qt medical applications.",
-        "fr": "Développeur logiciel avec plus de 13 ans d'expérience en logiciels médicaux, vision par ordinateur, réalité augmentée et jeux. Livraison de CrimeTrip, du prototype aux versions Android et iOS, avec une fonctionnalité vocale utilisant un LLM. Développement en solo de VEKARRA, un roguelite tactique sous Unity, et d'applications médicales en C++/Qt dans mon emploi actuel.",
-        "ptbr": "Desenvolvedor com mais de 13 anos de experiência em software médico, visão computacional, realidade aumentada e jogos. Levei CrimeTrip do protótipo ao lançamento para Android e iOS, incluindo um recurso de voz com LLM. Desenvolvo VEKARRA, um roguelite tático solo em Unity, e aplicações médicas em C++/Qt no emprego atual.",
+        "en": "I took CrimeTrip from prototype to release on iOS and Android. I built the voice interactions that let players question characters in real time. I also build branching narratives, turn-based combat systems and tools in Unity. I have 16 years in technology, 12 as a software developer.",
+        "fr": "J’ai mené CrimeTrip du prototype au lancement sur iOS et Android. J’ai développé le système vocal qui permet aux joueurs d’interroger les personnages en temps réel. Je crée aussi des récits à embranchements, des combats au tour par tour et des outils sous Unity. Je travaille en technologie depuis 16 ans, dont 12 en développement logiciel.",
+        "ptbr": "Levei o CrimeTrip do protótipo ao lançamento para iOS e Android. Desenvolvi as interações de voz que permitem interrogar personagens em tempo real. Também crio narrativas ramificadas, sistemas de combate por turnos e ferramentas em Unity. Tenho 16 anos em tecnologia, 12 como desenvolvedor de software."
     },
     "UnityDev": {
-        "en": "Software engineer with 13+ years in software, with experience delivering Unity games and interactive applications. Shipped CrimeTrip on Android and iOS, integrating Python services and a voice-based LLM feature. Previous work includes HoloLens 2 prototypes and a Unity-React Native bridge; current work includes C++/Qt medical software.",
-        "fr": "Développeur logiciel avec plus de 13 ans d'expérience en logiciel, dont la livraison de jeux et d'applications interactives sous Unity. Livraison de CrimeTrip sur Android et iOS avec des services Python et une fonctionnalité vocale utilisant un LLM. Expérience avec des prototypes HoloLens 2 et une passerelle Unity-React Native; développement actuel de logiciels médicaux en C++/Qt.",
-        "ptbr": "Desenvolvedor com mais de 13 anos de experiência em software, incluindo jogos e aplicações interativas em Unity. Lancei CrimeTrip para Android e iOS, integrando serviços Python e um recurso de voz com LLM. Atuei em protótipos HoloLens 2 e numa ponte Unity-React Native; atualmente desenvolvo software médico em C++/Qt.",
+        "en": "I build Unity applications that connect C# clients to Python services. I shipped CrimeTrip on iOS and Android, built interactive experiences for events and developed a Unity bridge for a React Native capture application. I have 16 years in technology, 12 as a software developer.",
+        "fr": "Je développe des applications Unity qui relient des clients C# à des services Python. J’ai lancé CrimeTrip sur iOS et Android, créé des expériences interactives pour des événements et intégré Unity à une application de capture React Native. Je travaille en technologie depuis 16 ans, dont 12 en développement logiciel.",
+        "ptbr": "Desenvolvo aplicações em Unity que conectam clientes C# a serviços em Python. Lancei o CrimeTrip para iOS e Android, criei experiências interativas para eventos e integrei o Unity a um aplicativo de captura em React Native. Tenho 16 anos em tecnologia, 12 como desenvolvedor de software."
     },
     "SoftwareDev": {
-        "en": "Software engineer with 13+ years across medical software, computer vision and interactive products. Built production computer-vision workflows, shipped a voice-based LLM feature in a mobile AR game, and currently develop C++/Qt medical applications. Experience spans Python services, computer-vision model training, inference, client integration and product delivery.",
-        "fr": "Développeur logiciel avec plus de 13 ans d'expérience en logiciels médicaux, vision par ordinateur et produits interactifs. Création de pipelines de vision en production, livraison d'une fonctionnalité vocale utilisant un LLM dans un jeu mobile en RA, et développement actuel d'applications médicales en C++/Qt. Expérience en services Python, entraînement de modèles de vision, inférence, intégration client et livraison de produits.",
-        "ptbr": "Desenvolvedor com mais de 13 anos de experiência em software médico, visão computacional e produtos interativos. Criei fluxos de visão computacional em produção, lancei um recurso de voz com LLM em um jogo mobile de RA e atualmente desenvolvo aplicações médicas em C++/Qt. Experiência em serviços Python, treinamento de modelos de visão computacional, inferência, integração e entrega de produtos.",
-    },
+        "en": "I build Python services for voice agents and run local models with vLLM on NVIDIA GB10. I shipped CrimeTrip’s voice backend in an iOS and Android app with 10,000+ installs. I operate 16 scheduled agents with MCP tools and human review. I have 16 years in technology, 12 as a software developer.",
+        "fr": "Je développe des services Python pour des agents vocaux et j’exécute des modèles locaux avec vLLM sur NVIDIA GB10. J’ai créé le service vocal de CrimeTrip, une application mobile installée plus de 10 000 fois. Je gère 16 agents planifiés avec des outils MCP et une validation humaine. Je travaille en technologie depuis 16 ans, dont 12 en développement logiciel.",
+        "ptbr": "Desenvolvo serviços em Python para agentes de voz e executo modelos locais com vLLM na NVIDIA GB10. Criei o serviço de voz do CrimeTrip, aplicativo para iOS e Android com mais de 10 mil instalações. Opero 16 agentes agendados com ferramentas MCP e revisão humana. Tenho 16 anos em tecnologia, 12 como desenvolvedor de software."
+    }
 }
 
 LABELS = {
-    "en": {"profile": "PROFILE", "experience": "PROFESSIONAL EXPERIENCE", "projects": "SELECTED PROJECTS", "skills": "TECHNICAL SKILLS", "additional": "ADDITIONAL EXPERIENCE", "education": "EDUCATION", "languages": "LANGUAGES", "continued": "Selected work and technical profile", "earlier": "Earlier roles", "availability": "Open to relocation. US sponsorship required. Canada: employer-specific work permit.", "notice": "Two weeks' notice; start date subject to work authorization."},
-    "fr": {"profile": "PROFIL", "experience": "EXPÉRIENCE PROFESSIONNELLE", "projects": "PROJETS SÉLECTIONNÉS", "skills": "COMPÉTENCES TECHNIQUES", "additional": "AUTRES EXPÉRIENCES", "education": "FORMATION", "languages": "LANGUES", "continued": "Projets et profil technique", "earlier": "Postes antérieurs", "availability": "Mobilité internationale. Parrainage requis aux États-Unis. Canada : permis de travail lié à un employeur.", "notice": "Préavis de deux semaines; prise de poste selon l'autorisation de travail."},
-    "ptbr": {"profile": "PERFIL", "experience": "EXPERIÊNCIA PROFISSIONAL", "projects": "PROJETOS SELECIONADOS", "skills": "COMPETÊNCIAS TÉCNICAS", "additional": "EXPERIÊNCIA ADICIONAL", "education": "FORMAÇÃO", "languages": "IDIOMAS", "continued": "Projetos e perfil técnico", "earlier": "Cargos anteriores", "availability": "Disponível para mudança. Necessito de patrocínio nos EUA. Canadá: permissão de trabalho vinculada ao empregador.", "notice": "Aviso prévio de duas semanas; início sujeito à autorização de trabalho."},
+    "en": {
+        "profile": "PROFILE",
+        "experience": "PROFESSIONAL EXPERIENCE",
+        "projects": "SELECTED PROJECTS",
+        "skills": "TECHNICAL SKILLS",
+        "additional": "ADDITIONAL EXPERIENCE",
+        "education": "EDUCATION",
+        "languages": "LANGUAGES",
+        "continued": "Selected work and technical profile",
+        "earlier": "Earlier roles"
+    },
+    "fr": {
+        "profile": "PROFIL",
+        "experience": "EXPÉRIENCE PROFESSIONNELLE",
+        "projects": "PROJETS SÉLECTIONNÉS",
+        "skills": "COMPÉTENCES TECHNIQUES",
+        "additional": "AUTRES EXPÉRIENCES",
+        "education": "FORMATION",
+        "languages": "LANGUES",
+        "continued": "Projets et profil technique",
+        "earlier": "Postes antérieurs"
+    },
+    "ptbr": {
+        "profile": "PERFIL",
+        "experience": "EXPERIÊNCIA PROFISSIONAL",
+        "projects": "PROJETOS SELECIONADOS",
+        "skills": "COMPETÊNCIAS TÉCNICAS",
+        "additional": "EXPERIÊNCIA ADICIONAL",
+        "education": "FORMAÇÃO",
+        "languages": "IDIOMAS",
+        "continued": "Projetos e perfil técnico",
+        "earlier": "Cargos anteriores"
+    }
 }
 
 # The new details below are supplied by the user. No accuracy, scale or impact
@@ -76,15 +106,15 @@ LABELS = {
 EXPERIENCE = {
     "en": [
         {"company": "Zimmer Biomet / Orthosoft", "title": "Senior Software Developer", "dates": "Aug 2023 - Present", "bullets": [
-            "Develop C++17/Qt medical applications for robotic-assisted surgery, contributing to medical-image processing and reconstruction workflows.",
+            "Develop C++17/Qt medical applications for robotic-assisted surgery, contributing to medical image processing and reconstruction workflows.",
             "Evaluate spatial registration methods through custom scripts and established libraries; work with VTK, ITK, Python, CMake and Conan.",
             "Contribute to backend integration of segmentation-model inference using models developed by other specialists; implement GitLab CI automation for inference runs and validation-data collection.",
             "Previously developed mixed-reality prototypes with Unity and HoloLens 2.",
         ]},
         {"company": "Prologue AI", "title": "Senior Software / Unity Developer", "dates": "Jun 2022 - Jul 2023", "bullets": [
-            "Took CrimeTrip, a Unity AR adventure game, from prototype through release on Android and iOS.",
+            "Took CrimeTrip from prototype to release on Android and iOS. The app reached 10,000+ installs.",
             "Built and shipped a voice-based character interrogation feature integrating speech recognition, OpenAI API responses and ElevenLabs speech synthesis.",
-            "Implemented pre-request rules, persona context and keyword-based output checks; validated interaction flows through manual team QA.",
+            "Configured 15 voice profiles. Added output checks, retry limits and cost monitoring after a spike in token use.",
             "Built backend services with FastAPI, Azure Functions and PlayFab, integrated with a modular, event-driven Unity client using HTTP and WebSocket communication.",
         ]},
         {"company": "BairesDev", "title": "Software Engineer, Computer Vision", "dates": "Aug 2020 - Dec 2021", "bullets": [
@@ -101,9 +131,9 @@ EXPERIENCE = {
             "Développement antérieur de prototypes de réalité mixte avec Unity et HoloLens 2.",
         ]},
         {"company": "Prologue AI", "title": "Développeur logiciel / Unity senior", "dates": "juin 2022 - juil. 2023", "bullets": [
-            "Livraison de CrimeTrip, un jeu d'aventure en réalité augmentée sous Unity, du prototype aux versions Android et iOS.",
+            "J’ai mené CrimeTrip du prototype au lancement sur Android et iOS. L’application a dépassé 10 000 installations.",
             "Création et livraison d'interrogatoires vocaux de personnages intégrant reconnaissance vocale, réponses de l'API OpenAI et synthèse vocale ElevenLabs.",
-            "Ajout de règles avant les requêtes, de contexte de personnage et de contrôles de sortie par mots-clés; validation manuelle des interactions par l'équipe.",
+            "J’ai configuré 15 profils vocaux. Après un pic de consommation de jetons, j’ai limité les tentatives, vérifié les réponses et mis en place un suivi des coûts.",
             "Création de services backend avec FastAPI, Azure Functions et PlayFab, intégrés à un client Unity modulaire et événementiel via HTTP et WebSocket.",
         ]},
         {"company": "BairesDev", "title": "Développeur logiciel, vision par ordinateur", "dates": "août 2020 - déc. 2021", "bullets": [
@@ -120,9 +150,9 @@ EXPERIENCE = {
             "Desenvolvimento anterior de protótipos de realidade mista com Unity e HoloLens 2.",
         ]},
         {"company": "Prologue AI", "title": "Desenvolvedor de Software / Unity Sênior", "dates": "jun 2022 - jul 2023", "bullets": [
-            "Entrega de CrimeTrip, jogo de aventura em realidade aumentada em Unity, do protótipo ao lançamento para Android e iOS.",
+            "Levei o CrimeTrip do protótipo ao lançamento para Android e iOS. O aplicativo passou de 10 mil instalações.",
             "Criação e lançamento de interrogatórios de personagens por voz, integrando reconhecimento de fala, respostas da API OpenAI e síntese de voz ElevenLabs.",
-            "Implementação de regras antes das requisições, contexto de personagem e verificações de saída por palavras-chave; validação manual das interações pela equipe.",
+            "Configurei 15 perfis de voz. Após um pico no consumo de tokens, incluí validação das respostas, limites de tentativas e monitoramento de custos.",
             "Criação de serviços backend com FastAPI, Azure Functions e PlayFab, integrados a um cliente Unity modular e orientado a eventos via HTTP e WebSocket.",
         ]},
         {"company": "BairesDev", "title": "Desenvolvedor de Software, Visão Computacional", "dates": "ago 2020 - dez 2021", "bullets": [
@@ -134,21 +164,56 @@ EXPERIENCE = {
 }
 
 PROJECTS = {
-    "VEKARRA": {"tech": "Unity / C#", "url": "https://store.steampowered.com/app/5009280/", "label": "Steam", "desc": {
-        "en": "Solo tactical roguelite in development: seeded maps, active-time combat, skill drafting, saves and run-based permadeath. Upcoming on Steam.",
-        "fr": "Roguelite tactique développé en solo : cartes générées à partir de graines, combat en temps actif, sélection de compétences, sauvegardes et mort permanente par partie. À venir sur Steam.",
-        "ptbr": "Roguelite tático solo em desenvolvimento: mapas com sementes, combate em tempo ativo, seleção de habilidades, salvamento e morte permanente por partida. Futuro lançamento no Steam.",
-    }},
-    "AI-Pulse": {"tech": "TypeScript / Node.js / Electron", "url": "https://github.com/FernandoSLuz/ai-pulse", "label": "github.com/FernandoSLuz/ai-pulse", "desc": {
-        "en": "Desktop application in development with local GGUF-model inference, a background service, REST/WebSocket APIs and SQLite.",
-        "fr": "Application de bureau en développement avec inférence locale de modèles GGUF, service en arrière-plan, API REST/WebSocket et SQLite.",
-        "ptbr": "Aplicação desktop em desenvolvimento com inferência local de modelos GGUF, serviço em segundo plano, APIs REST/WebSocket e SQLite.",
-    }},
-    "AgentFare": {"tech": "Python CLI / Alpha", "url": "https://github.com/FernandoSLuz/agentfare", "label": "github.com/FernandoSLuz/agentfare", "desc": {
-        "en": "Alpha CLI for local analysis of coding-agent costs and rule-based model routing.",
-        "fr": "CLI en version alpha pour l'analyse locale des coûts d'agents de programmation et le routage de modèles selon des règles.",
-        "ptbr": "CLI em versão alfa para análise local de custos de agentes de programação e roteamento de modelos por regras.",
-    }},
+    "VEKARRA": {
+        "tech": "Unity / C#",
+        "url": "https://store.steampowered.com/app/5009280/",
+        "label": "Steam",
+        "desc": {
+            "en": "Solo tactical roguelite in development: seeded maps, active-time combat, skill drafting, saves and run-based permadeath. Upcoming on Steam.",
+            "fr": "Roguelite tactique développé en solo : cartes générées à partir de graines, combat en temps actif, sélection de compétences, sauvegardes et mort permanente par partie. À venir sur Steam.",
+            "ptbr": "Roguelite tático solo em desenvolvimento: mapas com sementes, combate em tempo ativo, seleção de habilidades, salvamento e morte permanente por partida. Futuro lançamento no Steam."
+        }
+    },
+    "AI-Pulse": {
+        "tech": "TypeScript / Node.js / Electron",
+        "url": "https://github.com/FernandoSLuz/ai-pulse/blob/main/docs/RELIABILITY.md",
+        "label": "github.com/FernandoSLuz/ai-pulse · RELIABILITY.md",
+        "desc": {
+            "en": "I built a desktop app to compare model benchmarks. Its checks distinguish missing scores from measured zeros and exclude incomplete rows from primary rankings. It also runs local GGUF models with llama.cpp.",
+            "fr": "J’ai créé une application de bureau qui compare les modèles sur des tests communs. Elle distingue les résultats manquants des zéros mesurés, écarte les lignes incomplètes du classement principal et exécute des modèles GGUF avec llama.cpp.",
+            "ptbr": "Criei um aplicativo de desktop para comparar modelos nos mesmos testes. Ele distingue dados ausentes de zeros medidos, exclui linhas incompletas do ranking principal e executa modelos GGUF locais com llama.cpp."
+        }
+    },
+    "AgentFare": {
+        "tech": "Python CLI",
+        "url": "https://github.com/FernandoSLuz/agentfare#try-it-in-10-seconds",
+        "label": "github.com/FernandoSLuz/agentfare",
+        "desc": {
+            "en": "I built a CLI to estimate coding costs from local session logs. It applies the prices effective on the date of each session so historical estimates survive a change in rates. The demo uses synthetic data.",
+            "fr": "J’ai créé un outil en ligne de commande pour estimer les coûts à partir des journaux locaux. Il applique les tarifs en vigueur à la date de chaque session pour préserver les estimations historiques. La démo utilise des données fictives.",
+            "ptbr": "Criei uma ferramenta de linha de comando para estimar custos a partir de logs locais. Os cálculos usam a tarifa em vigor na data de cada sessão para preservar as estimativas históricas. A demonstração usa dados fictícios."
+        }
+    },
+    "Hermes Agent": {
+        "tech": "Python / llama-swap",
+        "url": "https://github.com/NousResearch/hermes-agent/pull/165672#issuecomment-7533973578",
+        "label": "github.com/NousResearch/hermes-agent/pull/165672 · Reproduction",
+        "desc": {
+            "en": "I reproduced a bug where a metadata lookup could silently replace the active language model. I proposed a regression test. The pull request author fixed the lookup order and added a test.",
+            "fr": "J’ai reproduit un bogue où une requête de métadonnées pouvait remplacer le modèle actif sans avertissement. J’ai proposé un test de régression. L’auteur de la modification a corrigé l’ordre de recherche et ajouté un test.",
+            "ptbr": "Reproduzi uma falha em que uma consulta de metadados podia trocar o modelo ativo sem aviso. Propus um teste de regressão. O autor do PR corrigiu a ordem de busca e acrescentou o teste."
+        }
+    },
+    "NVIDIA GB10": {
+        "tech": "Linux / Omarchy",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/2090",
+        "label": "github.com/omacom/omarchy-pkgs/pull/2090",
+        "desc": {
+            "en": "I reproduced a stability issue on seven consecutive boots, traced it to a kernel write and contributed the fix to the Omarchy kernel package.",
+            "fr": "J’ai reproduit un problème de stabilité lors de sept démarrages consécutifs et isolé une écriture du noyau. Omarchy a intégré mon correctif.",
+            "ptbr": "Reproduzi uma falha de estabilidade em sete inicializações consecutivas, isolei uma escrita do kernel e contribuí com a correção incorporada pelo Omarchy."
+        }
+    }
 }
 
 SKILLS = {
@@ -175,10 +240,22 @@ SKILLS = {
     ],
 }
 
-ADDITIONAL = {
-    "en": ("Founder and Tech Lead | Down Below", "Sep 2021 - May 2022", "Independent JRPG project: gameplay systems, production scope, art direction and marketing as a solo founder.", "IT Director, RSTcom; Senior Unity Developer, Expansão; Developer, TeleIDEA."),
-    "fr": ("Fondateur et responsable technique | Down Below", "sept. 2021 - mai 2022", "Projet indépendant de JRPG : systèmes de jeu, périmètre de production, direction artistique et marketing en tant que fondateur solo.", "Directeur TI, RSTcom; développeur Unity senior, Expansão; développeur, TeleIDEA."),
-    "ptbr": ("Fundador e Líder Técnico | Down Below", "set 2021 - mai 2022", "Projeto independente de JRPG: sistemas de gameplay, escopo de produção, direção de arte e marketing como fundador solo.", "Diretor de TI, RSTcom; desenvolvedor Unity sênior, Expansão; desenvolvedor, TeleIDEA."),
+LEADERSHIP = {
+    "en": ("Technical Lead & Developer", "Mar 2018 - Nov 2019", "Led teams of two to three engineers delivering mobile applications and interactive software for enterprise events."),
+    "fr": ("Responsable technique et développeur", "mars 2018 - nov. 2019", "J’ai dirigé des équipes de deux à trois développeurs pour créer des applications mobiles et des logiciels interactifs destinés aux événements d’entreprise."),
+    "ptbr": ("Líder técnico e desenvolvedor", "mar 2018 - nov 2019", "Liderei equipes de dois a três desenvolvedores na entrega de aplicativos móveis e software interativo para eventos corporativos."),
+}
+
+EARLIER_ROLES = {
+    "en": "Unity at Expansão (2016–2017), software development at ArtIT / TeleIDEA (2014–2016) and technical support at HP / DXC (2010–2014).",
+    "fr": "Développement Unity chez Expansão (2016–2017), développement logiciel chez ArtIT / TeleIDEA (2014–2016) et soutien technique chez HP / DXC (2010–2014).",
+    "ptbr": "Unity na Expansão (2016–2017), desenvolvimento na ArtIT / TeleIDEA (2014–2016) e suporte técnico na HP / DXC (2010–2014).",
+}
+
+INDEPENDENT_GAME = {
+    "en": "Down Below (2021–2022) · Independent Unity project. I designed and built turn-based combat, party management and character progression.",
+    "fr": "Down Below (2021–2022) · Projet indépendant sous Unity. J’ai conçu et développé le combat au tour par tour, la gestion du groupe et la progression des personnages.",
+    "ptbr": "Down Below (2021–2022) · Projeto independente em Unity. Criei o combate por turnos, a gestão do grupo e a progressão dos personagens.",
 }
 
 EDUCATION = {
@@ -195,7 +272,8 @@ LANGUAGES = {
 
 def register_fonts():
     """Use embedded fonts for consistent Portuguese/French glyphs."""
-    fonts = Path("/usr/share/fonts/truetype/dejavu")
+    roots = [Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/share/fonts/TTF")]
+    fonts = next((root for root in roots if (root / "DejaVuSans.ttf").is_file()), roots[0])
     if (fonts / "DejaVuSans.ttf").exists():
         pdfmetrics.registerFont(TTFont("Resume", str(fonts / "DejaVuSans.ttf")))
         pdfmetrics.registerFont(TTFont("Resume-Bold", str(fonts / "DejaVuSans-Bold.ttf")))
@@ -205,11 +283,11 @@ def register_fonts():
 
 
 def make_styles(normal, bold):
-    base = dict(fontName=normal, textColor=INK, fontSize=9.3, leading=12.5, spaceAfter=4)
+    base = dict(fontName=normal, textColor=INK, fontSize=9.7, leading=13.2, spaceAfter=4.5)
     return {
         "body": ParagraphStyle("body", **base),
         "bullet": ParagraphStyle("bullet", **base, leftIndent=11, firstLineIndent=0, bulletIndent=0),
-        "small": ParagraphStyle("small", fontName=normal, textColor=MUTED, fontSize=8.6, leading=11.8, spaceAfter=4),
+        "small": ParagraphStyle("small", fontName=normal, textColor=MUTED, fontSize=8.8, leading=12.0, spaceAfter=4),
         "name": ParagraphStyle("name", fontName=bold, fontSize=21, leading=25, alignment=TA_CENTER, textColor=INK, spaceAfter=4),
         "title": ParagraphStyle("title", fontName=normal, fontSize=10.5, leading=14, alignment=TA_CENTER, textColor=BLUE, spaceAfter=6),
         "contact": ParagraphStyle("contact", fontName=normal, fontSize=8.1, leading=11, alignment=TA_CENTER, textColor=MUTED, spaceAfter=8),
@@ -231,7 +309,8 @@ def section(text, styles):
 def build_story(role, lang, styles):
     labels = LABELS[lang]
     story = [para(NAME, styles["name"]), para(TITLES[role][lang], styles["title"])]
-    contact = 'Montréal, QC, Canada | +1 438 778 1394 | <link href="mailto:fernandosilvadaluz@gmail.com" color="#2c5aa0">fernandosilvadaluz@gmail.com</link><br/><link href="https://www.linkedin.com/in/fernandosilvadaluz" color="#2c5aa0">linkedin.com/in/fernandosilvadaluz</link> | <link href="https://github.com/FernandoSLuz" color="#2c5aa0">github.com/FernandoSLuz</link> | <link href="https://fernandosluz.github.io" color="#2c5aa0">fernandosluz.github.io</link>'
+    contact = 'Montréal, Canada | <link href="mailto:fernandosilvadaluz@gmail.com" color="#2c5aa0">fernandosilvadaluz@gmail.com</link><br/><link href="https://www.linkedin.com/in/fernandosilvadaluz" color="#2c5aa0">linkedin.com/in/fernandosilvadaluz</link> | <link href="https://github.com/FernandoSLuz" color="#2c5aa0">github.com/FernandoSLuz</link> | <link href="https://fernandosluz.github.io" color="#2c5aa0">fernandosluz.github.io</link>'
+    contact += ' | <link href="https://www.beyondgames.biz/38370/prologue-xr-used-conversational-ai-tech-to-create-the-heist-of-the-century-game/" color="#2c5aa0">CrimeTrip · BeyondGames</link>'
     story += [Paragraph(contact, styles["contact"]), HRFlowable(width="100%", thickness=1.2, color=BLUE), section(labels["profile"], styles), para(PROFILES[role][lang], styles["body"]), section(labels["experience"], styles)]
     for item in EXPERIENCE[lang]:
         block = [para(item["company"], styles["job"]), para(f'{item["title"]} | {item["dates"]}', styles["company"])]
@@ -239,7 +318,7 @@ def build_story(role, lang, styles):
         story += [KeepTogether(block), Spacer(1, 5)]
 
     story += [PageBreak(), para(NAME, styles["continuation"]), para(labels["continued"], styles["small"]), HRFlowable(width="100%", thickness=0.8, color=BLUE), section(labels["projects"], styles)]
-    order = ("AI-Pulse", "AgentFare", "VEKARRA") if role == "SoftwareDev" else ("VEKARRA", "AI-Pulse", "AgentFare")
+    order = ("Hermes Agent", "AgentFare", "AI-Pulse", "NVIDIA GB10") if role == "SoftwareDev" else ("VEKARRA", "AI-Pulse", "AgentFare")
     for name in order:
         project = PROJECTS[name]
         block = [para(f'{name} | {project["tech"]}', styles["job"]), para(project["desc"][lang], styles["body"]), Paragraph(f'<link href="{project["url"]}" color="#2c5aa0">{escape(project["label"])}</link>', styles["small"])]
@@ -249,18 +328,23 @@ def build_story(role, lang, styles):
     order_skills = (0, 2, 3, 1, 4) if role == "SoftwareDev" else (1, 0, 3, 2, 4)
     for idx in order_skills:
         label, value = SKILLS[lang][idx]
+        if role == "SoftwareDev" and idx == 2:
+            value = "MCP, vLLM, llama.cpp, " + value
         story.append(Paragraph(f'<b>{escape(label)}:</b> {escape(value)}', styles["body"]))
 
-    title, dates, description, earlier = ADDITIONAL[lang]
-    story += [section(labels["additional"], styles), para(f"{title} | {dates}", styles["job"]), para(description, styles["body"]), para(f'{labels["earlier"]}: {earlier}', styles["small"]), section(labels["education"], styles)]
+    if role != "SoftwareDev":
+        story.append(para(INDEPENDENT_GAME[lang], styles["body"]))
+    title, dates, description = LEADERSHIP[lang]
+    earlier = EARLIER_ROLES[lang]
+    story += [section(labels["additional"], styles), para(f"RSTcom | {title} | {dates}", styles["job"]), para(description, styles["body"]), para(f'{labels["earlier"]}: {earlier}', styles["small"]), section(labels["education"], styles)]
     story += [para(line, styles["body"]) for line in EDUCATION[lang]]
-    story += [section(labels["languages"], styles), para(LANGUAGES[lang], styles["body"]), para(labels["availability"], styles["small"]), para(labels["notice"], styles["small"])]
+    story += [section(labels["languages"], styles), para(LANGUAGES[lang], styles["body"])]
     return story
 
 
 def generate_pdf(role, code, lang, styles, font):
     output = OUTPUT / f"Fernando_Silva_da_Luz_{role}_{code}.pdf"
-    document = SimpleDocTemplate(str(output), pagesize=letter, rightMargin=42, leftMargin=42, topMargin=32, bottomMargin=35, title=f"{NAME} - {TITLES[role][lang]}", author=NAME, subject="Professional resume", pageCompression=1)
+    document = SimpleDocTemplate(str(output), pagesize=letter, rightMargin=42, leftMargin=42, topMargin=32, bottomMargin=35, title=f"{NAME} - {TITLES[role][lang]}", author=NAME, subject="Professional resume", pageCompression=1, invariant=1)
 
     def footer(canvas, doc):
         canvas.saveState()
@@ -274,6 +358,8 @@ def generate_pdf(role, code, lang, styles, font):
         canvas.restoreState()
 
     document.build(build_story(role, lang, styles), onFirstPage=footer, onLaterPages=footer)
+    if document.page != 2:
+        raise ValueError(f"{role} {code} rendered {document.page} pages instead of two")
     return output
 
 
