@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Fernando Silva da Luz · Senior Applied AI Engineer</title>
-<meta name="description" content="Fernando Silva da Luz — Senior Software Engineer in Montréal. C++/Qt medical software, Python applied AI, developer tools and Unity products. Portfolio and résumés." />
+<meta name="description" content="Fernando Silva da Luz, Senior Applied AI Engineer in Montréal. Voice agents, LLM inference and agent reliability. Explore shipped work, open-source code and my résumé." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
   --glow:0 0 24px rgba(98,230,224,.28);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{
   margin:0;background:var(--bg);color:var(--text);
   font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;line-height:1.6;
@@ -110,8 +110,20 @@ a.focus-item:hover strong,a.focus-item:focus-visible strong{color:var(--cyan);te
 .skill h4{margin:0 0 12px;font-size:15px;color:var(--cyan);display:flex;align-items:center;gap:8px}
 .skill h4::before{content:"";width:9px;height:9px;background:var(--cyan);border-radius:2px;box-shadow:0 0 10px var(--cyan)}
 .bar{margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.bar .lab{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px;color:var(--text)}
+.bar .lab{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;font-size:13.5px;margin-bottom:5px;color:var(--text)}
 .bar .lab i{color:var(--muted);font-style:normal;font-size:12px}
+details.more{margin:22px 0 0}
+details.more>summary{color:var(--cyan);cursor:pointer;width:fit-content;padding:10px 0}
+details.more>summary:hover{text-decoration:underline}
+details.more[open]>summary{margin-bottom:10px}
+#aiResume .res{max-width:540px;text-align:left;border-color:var(--cyan)}
+#aiResume .dl{justify-content:start}
+#aiResume .ic,#aiResume .rs{display:none}
+#aiResume h3{margin-bottom:14px}
+#projects .card{display:flex;flex-direction:column}
+#projects .card .go{margin-top:auto}
+@media(min-width:821px){#projGrid{grid-template-columns:repeat(6,1fr)}#projGrid>.card{grid-column:span 2}#projGrid>.card:nth-child(n+4){grid-column:span 3}}
+@media(min-width:560px){#resGrid{grid-template-columns:repeat(2,1fr)}}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:4px 9px;background:rgba(255,255,255,.02)}
 
@@ -212,11 +224,11 @@ footer .hint{font-size:11px;opacity:.6;margin-top:6px}
   <div class="nav-in">
     <a href="#top" class="logo"><span class="dot"></span> FSL</a>
     <nav class="links" id="navlinks">
+      <a href="#projects" data-i="nav.projects">Projects</a>
       <a href="#about" data-i="nav.about">About</a>
       <a href="#skills" data-i="nav.skills">Skills</a>
       <a href="#experience" data-i="nav.experience">Experience</a>
-      <a href="#projects" data-i="nav.projects">Projects</a>
-      <a href="#awards" data-i="nav.awards">Awards</a>
+      <a href="#awards" data-i="nav.awards">Hackathons</a>
       <a href="#resume" data-i="nav.resume">Résumé</a>
       <a href="#contact" data-i="nav.contact">Contact</a>
     </nav>
@@ -240,22 +252,22 @@ footer .hint{font-size:11px;opacity:.6;margin-top:6px}
           <div class="badge-row" id="heroBadges"></div>
           <h1><span data-i="hero.hi">Hi, I'm</span> <span class="grad">Fernando Silva da&nbsp;Luz</span></h1>
           <div class="type-line"><span id="typed">Senior Applied AI Engineer</span></div>
-          <p class="lead" data-i="hero.lead">I built the voice system for CrimeTrip, an iOS and Android game with 10,000+ installs. Today I build tools to find out when agents fail, which models to run locally and what each session costs.</p>
+          <p class="lead" data-i="hero.lead">I build voice agents and the infrastructure that runs them. I shipped CrimeTrip’s voice system on iOS and Android. The app reached 10,000+ installs. Today I work on local LLM inference, agent reliability and cost.</p>
           <div class="cta-row">
-            <a href="#projects" class="btn primary" data-i="hero.cta1">View projects</a>
-            <a href="#resume" class="btn ghost" data-i="hero.cta2">Download résumé</a>
+            <a href="#projects" class="btn primary" data-i="hero.cta1">Explore AI projects</a>
+            <a id="aiDownload" href="assets/resumes/Fernando_Silva_da_Luz_SoftwareDev_EN.pdf" download hreflang="en" class="btn ghost" data-i="hero.cta2">Applied AI résumé (PDF)</a>
           </div>
           <div class="stat-strip" id="stats"></div>
         </div>
         <aside class="hero-focus" aria-labelledby="focus-title">
-          <div class="kicker" id="focus-title" data-i="hero.focusKicker">Engineering examples</div>
+          <div class="kicker" id="focus-title" data-i="hero.focusKicker">Inside the work</div>
           <a class="focus-item" href="https://www.beyondgames.biz/38370/prologue-xr-used-conversational-ai-tech-to-create-the-heist-of-the-century-game/">
             <strong data-i="hero.focus1Title">CrimeTrip · Voice AI</strong>
-            <span data-i="hero.focus1Text">How players question a character out loud and hear the reply in one of 15 voices.</span>
+            <span data-i="hero.focus1Text">Players ask questions out loud. My backend checks the reply and speaks it in the character’s voice.</span>
           </a>
           <a class="focus-item" href="https://github.com/NousResearch/hermes-agent/pull/165672#issuecomment-7533973578">
             <strong data-i="hero.focus2Title">Hermes · Model routing</strong>
-            <span data-i="hero.focus2Text">I reproduced a bug where reading metadata switched the model serving live requests.</span>
+            <span data-i="hero.focus2Text">I reproduced a bug that made a metadata lookup switch the model serving live requests.</span>
           </a>
           <a class="focus-item" href="https://github.com/FernandoSLuz/agentfare#try-it-in-10-seconds">
             <strong data-i="hero.focus3Title">AgentFare · Try the demo</strong>
@@ -266,14 +278,28 @@ footer .hint{font-size:11px;opacity:.6;margin-top:6px}
     </div>
   </section>
 
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap reveal">
+      <span class="eyebrow" data-i="proj.eyebrow">Selected work</span>
+      <h2 class="sec-title" data-i="proj.title">Applied AI in practice</h2>
+      <p class="sec-sub" data-i="proj.sub">Try a cost analysis on sample data, inspect the rules behind a model ranking or follow a bug from reproduction to fix.</p>
+      <div class="proj-grid" id="projGrid"></div>
+      <details class="more" id="otherProjects">
+        <summary data-i="proj.other">More work in games, XR and software</summary>
+        <div class="proj-grid" id="otherGrid"></div>
+      </details>
+    </div>
+  </section>
+
   <!-- ABOUT -->
   <section id="about">
     <div class="wrap reveal">
-      <span class="eyebrow" data-i="about.eyebrow">Player Bio</span>
-      <h2 class="sec-title" data-i="about.title">About</h2>
+      <span class="eyebrow" data-i="about.eyebrow">Background</span>
+      <h2 class="sec-title" data-i="about.title">How I work on AI systems</h2>
       <div class="panel" style="font-size:16.5px;color:var(--text)">
-        <p data-i="about.p1" style="margin-top:0"></p>
-        <p data-i="about.p2" style="margin-bottom:0;color:var(--muted)"></p>
+        <p data-i="about.p1" style="margin-top:0">When token usage jumped in CrimeTrip, I traced the requests, limited retries and tracked latency and cost. That’s the part of applied AI I enjoy most. What happens when a conversation takes an unexpected turn, a model changes or a request fails?</p>
+        <p data-i="about.p2" style="margin-bottom:0;color:var(--muted)">I run 16 scheduled agents and serve models locally with vLLM and llama-swap. I’ve worked in technology for 16 years, including 12 in software development, with computer vision since 2020 and LLMs since 2023. I hold a B.Sc. in Computer Science from FMU in Brazil.</p>
       </div>
     </div>
   </section>
@@ -281,18 +307,18 @@ footer .hint{font-size:11px;opacity:.6;margin-top:6px}
   <!-- SKILLS -->
   <section id="skills">
     <div class="wrap reveal">
-      <span class="eyebrow" data-i="skills.eyebrow">Stats & Loadout</span>
-      <h2 class="sec-title" data-i="skills.title">Skills</h2>
-      <p class="sec-sub" data-i="skills.sub"></p>
+      <span class="eyebrow" data-i="skills.eyebrow">Technical focus</span>
+      <h2 class="sec-title" data-i="skills.title">From voice input to model inference</h2>
+      <p class="sec-sub" data-i="skills.sub">I use Python to build services and evaluate models, C++ for imaging software and TypeScript for developer tools.</p>
       <div class="skill-grid">
         <div class="panel skill">
-          <h4 data-i="skills.core">Core</h4>
+          <h4 data-i="skills.core">Areas of work</h4>
           <div id="bars"></div>
         </div>
         <div class="panel skill">
-          <h4 data-i="skills.stack">Stack & Tools</h4>
+          <h4 data-i="skills.stack">Stack &amp; tools</h4>
           <div id="stackTags" class="tags"></div>
-          <h4 style="margin-top:20px" data-i="skills.xr">XR & Platforms</h4>
+          <h4 style="margin-top:20px" data-i="skills.xr">Platforms and devices</h4>
           <div id="xrTags" class="tags"></div>
         </div>
       </div>
@@ -302,29 +328,19 @@ footer .hint{font-size:11px;opacity:.6;margin-top:6px}
   <!-- EXPERIENCE -->
   <section id="experience">
     <div class="wrap reveal">
-      <span class="eyebrow" data-i="exp.eyebrow">Campaign Log</span>
+      <span class="eyebrow" data-i="exp.eyebrow">Career</span>
       <h2 class="sec-title" data-i="exp.title">Experience</h2>
-      <p class="sec-sub" data-i="exp.sub"></p>
+      <p class="sec-sub" data-i="exp.sub">My work in applied AI spans voice conversations, medical imaging and computer vision on mobile devices.</p>
       <div class="timeline" id="timeline"></div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="wrap reveal">
-      <span class="eyebrow" data-i="proj.eyebrow">Selected work</span>
-      <h2 class="sec-title" data-i="proj.title">Projects & products</h2>
-      <p class="sec-sub" data-i="proj.sub"></p>
-      <div class="proj-grid" id="projGrid"></div>
     </div>
   </section>
 
   <!-- AWARDS -->
   <section id="awards">
     <div class="wrap reveal">
-      <span class="eyebrow" data-i="awards.eyebrow">Achievements</span>
+      <span class="eyebrow" data-i="awards.eyebrow">Earlier projects</span>
       <h2 class="sec-title" data-i="awards.title">Hackathon highlights</h2>
-      <p class="sec-sub" data-i="awards.sub"></p>
+      <p class="sec-sub" data-i="awards.sub">Selected results from collaborative events in Brazil and Italy.</p>
       <div class="awards" id="awardGrid"></div>
     </div>
   </section>
@@ -332,19 +348,23 @@ footer .hint{font-size:11px;opacity:.6;margin-top:6px}
   <!-- RESUME -->
   <section id="resume">
     <div class="wrap reveal">
-      <span class="eyebrow" data-i="res.eyebrow">Choose your class</span>
-      <h2 class="sec-title" data-i="res.title">Résumés</h2>
-      <p class="sec-sub" data-i="res.sub"></p>
-      <div class="res-grid" id="resGrid"></div>
+      <span class="eyebrow" data-i="res.eyebrow">Choose a focus</span>
+      <h2 class="sec-title" data-i="res.title">Applied AI résumé</h2>
+      <p class="sec-sub" data-i="res.sub">Download my résumé for voice AI, LLM infrastructure and developer tools.</p>
+      <div id="aiResume"></div>
+      <details class="more" id="otherResumes">
+        <summary data-i="res.other">Game development and Unity résumés</summary>
+        <div class="res-grid" id="resGrid"></div>
+      </details>
     </div>
   </section>
 
   <!-- CONTACT -->
   <section id="contact">
     <div class="wrap reveal contact">
-      <span class="eyebrow" data-i="contact.eyebrow">New Game +</span>
-      <h2 class="big"><span data-i="contact.title">Let's build something</span> <span class="grad" data-i="contact.title2">useful software.</span></h2>
-      <p class="sec-sub" style="margin:0 auto" data-i="contact.sub"></p>
+      <span class="eyebrow" data-i="contact.eyebrow">Get in touch</span>
+      <h2 class="big"><span data-i="contact.title">Hiring for</span> <span class="grad" data-i="contact.title2">applied AI?</span></h2>
+      <p class="sec-sub" style="margin:0 auto" data-i="contact.sub">I’m based in Montréal and open to senior roles in Canada and remote contracts with international teams. I’d love to hear what you’re building in voice AI, agent reliability or LLM infrastructure.</p>
       <div class="social">
         <a href="mailto:fernandosilvadaluz@gmail.com">✉ <span>Email</span></a>
         <a href="https://www.linkedin.com/in/fernandosilvadaluz/" target="_blank" rel="noopener">in <span>LinkedIn</span></a>
@@ -357,7 +377,7 @@ footer .hint{font-size:11px;opacity:.6;margin-top:6px}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr"></span> Fernando Silva da Luz · <span class="arcade" style="font-size:9px;color:var(--muted)">software, tools & interactive products</span></span>
+    <span>© <span id="yr"></span> Fernando Silva da Luz · <span class="arcade" style="font-size:9px;color:var(--muted)" data-i="footer.focus">Voice AI · LLM infrastructure</span></span>
     <div class="hint" data-i="footer.hint">psst… try the Konami code ↑↑↓↓←→←→BA</div>
   </div>
 </footer>
@@ -372,13 +392,33 @@ footer .hint{font-size:11px;opacity:.6;margin-top:6px}
 const RESUME_LANG = { en:"EN", fr:"FR", ptbr:"PT-BR" };
 const BARS = [
   {
-    "en": "C++ / Qt",
-    "fr": "C++ / Qt",
-    "ptbr": "C++ / Qt",
+    "en": "Voice agents",
+    "fr": "Agents vocaux",
+    "ptbr": "Agentes de voz",
     "yrs": {
-      "en": "Medical desktop software",
-      "fr": "Logiciels médicaux de bureau",
-      "ptbr": "Software médico desktop"
+      "en": "Speech recognition, synthesis, retries",
+      "fr": "Reconnaissance, synthèse et reprises",
+      "ptbr": "Reconhecimento, síntese e retentativas"
+    }
+  },
+  {
+    "en": "Local inference",
+    "fr": "Inférence locale",
+    "ptbr": "Inferência local",
+    "yrs": {
+      "en": "vLLM, llama.cpp, llama-swap",
+      "fr": "vLLM, llama.cpp, llama-swap",
+      "ptbr": "vLLM, llama.cpp, llama-swap"
+    }
+  },
+  {
+    "en": "Agent reliability",
+    "fr": "Fiabilité des agents",
+    "ptbr": "Confiabilidade de agentes",
+    "yrs": {
+      "en": "Routing, regression tests, cost",
+      "fr": "Routage, tests de régression, coûts",
+      "ptbr": "Roteamento, testes de regressão e custos"
     }
   },
   {
@@ -392,16 +432,6 @@ const BARS = [
     }
   },
   {
-    "en": "Applied AI / APIs",
-    "fr": "IA appliquée / APIs",
-    "ptbr": "IA aplicada / APIs",
-    "yrs": {
-      "en": "Voice interactions, model inference",
-      "fr": "Interactions vocales, inférence",
-      "ptbr": "Interações por voz, inferência"
-    }
-  },
-  {
     "en": "TypeScript / Node.js",
     "fr": "TypeScript / Node.js",
     "ptbr": "TypeScript / Node.js",
@@ -409,6 +439,16 @@ const BARS = [
       "en": "Electron, REST, WebSocket",
       "fr": "Electron, REST, WebSocket",
       "ptbr": "Electron, REST, WebSocket"
+    }
+  },
+  {
+    "en": "C++ / Qt",
+    "fr": "C++ / Qt",
+    "ptbr": "C++ / Qt",
+    "yrs": {
+      "en": "Medical desktop software",
+      "fr": "Logiciels médicaux de bureau",
+      "ptbr": "Software médico desktop"
     }
   },
   {
@@ -423,25 +463,30 @@ const BARS = [
   }
 ];
 const STACK = [
+  "Python",
+  "FastAPI",
+  "vLLM",
+  "llama.cpp",
+  "llama-swap",
+  "OpenAI API",
+  "ElevenLabs",
+  "Azure Functions",
+  "WebSocket",
+  "REST",
+  "SQLite",
+  "TypeScript",
+  "Node.js",
+  "OpenCV",
+  "Detectron2",
+  "TensorFlow",
   "C++17",
   "Qt 5/6",
   "VTK",
   "ITK",
-  "Python",
-  "TypeScript",
-  "Node.js",
   "Electron",
-  "SQLite",
-  "FastAPI",
-  "Azure Functions",
   "PlayFab",
-  "REST",
-  "WebSocket",
   "CMake",
   "Conan",
-  "OpenCV",
-  "Detectron2",
-  "TensorFlow",
   "Unity",
   "C#",
   "Git",
@@ -472,9 +517,9 @@ const EXP = [
       "ptbr": "Desenvolvedor de Software Sênior"
     },
     "d": {
-      "en": "Develop C++17/Qt medical software for image processing and reconstruction, using VTK, ITK, CMake and Conan. Build Python evaluation scripts for spatial registration methods, and integrate segmentation inference using models developed by others. Maintain GitLab CI validation with test data. Earlier work included a HoloLens 2/Unity prototype.",
-      "fr": "Développement de logiciels médicaux C++17/Qt pour le traitement et la reconstruction d’images avec VTK, ITK, CMake et Conan. Scripts Python d’évaluation de méthodes de recalage spatial, et intégration de l’inférence de segmentation avec des modèles développés par d’autres. Validation GitLab CI sur des données de test. Travail antérieur sur un prototype HoloLens 2/Unity.",
-      "ptbr": "Desenvolvo software médico C++17/Qt para processamento e reconstrução de imagens, com VTK, ITK, CMake e Conan. Crio scripts Python de avaliação de métodos de registro espacial, e integro inferência de segmentação com modelos desenvolvidos por outros. Mantenho validação no GitLab CI com dados de teste. Atuei anteriormente em um protótipo HoloLens 2/Unity."
+      "en": "I write Python scripts to compare spatial registration methods and integrate segmentation models trained by colleagues. I maintain validation tests in GitLab CI and develop C++17/Qt software for medical image reconstruction with VTK and ITK.",
+      "fr": "J’écris des scripts Python pour comparer des méthodes de recalage spatial et j’intègre des modèles de segmentation entraînés par mes collègues. Je maintiens les tests de validation dans GitLab CI et je développe un logiciel de reconstruction d’images médicales en C++17 et Qt avec VTK et ITK.",
+      "ptbr": "Escrevo scripts em Python para comparar métodos de registro espacial e integro modelos de segmentação treinados por colegas. Mantenho testes de validação no GitLab CI e desenvolvo software de reconstrução de imagens médicas em C++17 e Qt com VTK e ITK."
     }
   },
   {
@@ -491,9 +536,9 @@ const EXP = [
       "ptbr": "Desenvolvedor de Software / Unity Sênior"
     },
     "d": {
-      "en": "Took CrimeTrip from prototype to release on Android and iOS. Implemented its voice-interrogation feature end to end with speech-to-text, the OpenAI API and ElevenLabs: pre-call rules, persona context, output keyword checks and manual QA. Connected Unity to Python/FastAPI, Azure Functions and PlayFab services over HTTP and WebSocket.",
-      "fr": "Livraison de CrimeTrip, du prototype à sa sortie sur Android et iOS. Implémentation complète de la fonctionnalité d’interrogatoire vocal avec transcription, API OpenAI et ElevenLabs : règles avant l’appel, contexte des personnages, vérification de mots-clés en sortie et tests manuels. Intégration de Unity avec des services Python/FastAPI, Azure Functions et PlayFab via HTTP et WebSocket.",
-      "ptbr": "Levei CrimeTrip do protótipo ao lançamento em Android e iOS. Implementei integralmente o recurso de interrogatório por voz com transcrição, API da OpenAI e ElevenLabs: regras antes da chamada, contexto de personagens, verificação de palavras-chave na saída e QA manual. Integrei Unity a serviços Python/FastAPI, Azure Functions e PlayFab via HTTP e WebSocket."
+      "en": "I took CrimeTrip from prototype to release on iOS and Android. I built the FastAPI backend connecting speech recognition, the OpenAI API and 15 ElevenLabs voice profiles. I added character context, output checks and retry limits, then tracked latency and token cost.",
+      "fr": "J’ai mené CrimeTrip du prototype à la sortie sur iOS et Android. J’ai développé le service FastAPI qui reliait la reconnaissance vocale, l’API d’OpenAI et 15 profils vocaux ElevenLabs. J’ai intégré le contexte des personnages, vérifié les réponses, limité les reprises et suivi la latence et le coût des jetons.",
+      "ptbr": "Levei o CrimeTrip do protótipo ao lançamento em iOS e Android. Criei o backend em FastAPI que integrava reconhecimento de fala, API da OpenAI e 15 perfis de voz da ElevenLabs. Adicionei contexto dos personagens, verificações de resposta e limites de tentativas, e acompanhei latência e custo dos tokens."
     }
   },
   {
@@ -601,16 +646,16 @@ const PROJECTS = [
   {
     "n": "AI-Pulse",
     "t": "TypeScript · Node.js · Electron · SQLite",
-    "link": "https://github.com/FernandoSLuz/ai-pulse",
+    "link": "https://github.com/FernandoSLuz/ai-pulse/blob/main/docs/RELIABILITY.md",
     "cta": {
-      "en": "View repository",
-      "fr": "Voir le dépôt",
-      "ptbr": "Ver repositório"
+      "en": "Inspect the evaluation rules",
+      "fr": "Consulter les règles d’évaluation",
+      "ptbr": "Ver critérios de avaliação"
     },
     "d": {
-      "en": "Desktop AI-model radar with a background service, REST/WebSocket interfaces and SQLite. Current analysis and chat use local GGUF models through a managed llama.cpp runtime, with deterministic rules when local inference is unavailable.",
-      "fr": "Application de veille sur les modèles d’IA avec service en arrière-plan, interfaces REST/WebSocket et SQLite. L’analyse et le chat actuels utilisent des modèles GGUF locaux via un runtime llama.cpp géré, avec des règles déterministes si l’inférence locale est indisponible.",
-      "ptbr": "Aplicativo desktop de acompanhamento de modelos de IA, com serviço em segundo plano, interfaces REST/WebSocket e SQLite. Análise e chat atuais usam modelos GGUF locais em runtime llama.cpp gerenciado, com regras determinísticas quando a inferência local está indisponível."
+      "en": "A missing score can look like a zero and change which model ranks first. AI Pulse separates missing results from measured zeros and keeps incomplete entries out of the main ranking.",
+      "fr": "Une note manquante peut ressembler à un zéro et changer le classement. AI Pulse distingue les résultats absents des zéros mesurés et exclut les entrées incomplètes du classement principal.",
+      "ptbr": "Uma nota ausente pode parecer um zero e mudar qual modelo aparece em primeiro. O AI Pulse distingue esses casos e deixa resultados incompletos fora do ranking principal."
     }
   },
   {
@@ -790,7 +835,7 @@ const T = {
   "en": {
     "meta": {
       "title": "Fernando Silva da Luz · Senior Applied AI Engineer",
-      "description": "Voice agents, local inference and open-source developer tools by Fernando Silva da Luz in Montréal. Explore CrimeTrip, AgentFare and AI Pulse."
+      "description": "Fernando Silva da Luz, Senior Applied AI Engineer in Montréal. Voice agents, LLM inference and agent reliability. Explore shipped work, open-source code and my résumé."
     },
     "nav": {
       "about": "About",
@@ -803,9 +848,9 @@ const T = {
     },
     "hero": {
       "hi": "Hi, I'm",
-      "lead": "I built the voice system for CrimeTrip, an iOS and Android game with 10,000+ installs. Today I build tools to find out when agents fail, which models to run locally and what each session costs.",
-      "cta1": "Explore projects",
-      "cta2": "Résumés (PDF)",
+      "lead": "I build voice agents and the infrastructure that runs them. I shipped CrimeTrip’s voice system on iOS and Android. The app reached 10,000+ installs. Today I work on local LLM inference, agent reliability and cost.",
+      "cta1": "Explore AI projects",
+      "cta2": "Applied AI résumé (PDF)",
       "badges": [
         "Applied AI",
         "Python · C++ · TypeScript",
@@ -814,11 +859,11 @@ const T = {
       "typed": [
         "Senior Applied AI Engineer"
       ],
-      "focusKicker": "Engineering examples",
+      "focusKicker": "Inside the work",
       "focus1Title": "CrimeTrip · Voice AI",
-      "focus1Text": "How players question a character out loud and hear the reply in one of 15 voices.",
+      "focus1Text": "Players ask questions out loud. My backend checks the reply and speaks it in the character’s voice.",
       "focus2Title": "Hermes · Model routing",
-      "focus2Text": "I reproduced a bug where reading metadata switched the model serving live requests.",
+      "focus2Text": "I reproduced a bug that made a metadata lookup switch the model serving live requests.",
       "focus3Title": "AgentFare · Try the demo",
       "focus3Text": "Explore the cost of 45 synthetic coding sessions without sharing your own logs."
     },
@@ -842,27 +887,28 @@ const T = {
     ],
     "about": {
       "eyebrow": "Background",
-      "title": "About",
-      "p1": "I’ve worked in technology for 16 years, including 12 as a software developer. My work spans computer vision since 2020 and LLM systems since 2023. I build Python services, C++ applications and tools that connect agents to real workflows.",
-      "p2": "I hold a B.Sc. in Computer Science from Faculdades Metropolitanas Unidas (FMU), completed in June 2024. Alongside my professional work, I develop VEKARRA and public tools including AI-Pulse and AgentFare."
+      "title": "How I work on AI systems",
+      "p1": "When token usage jumped in CrimeTrip, I traced the requests, limited retries and tracked latency and cost. That’s the part of applied AI I enjoy most. What happens when a conversation takes an unexpected turn, a model changes or a request fails?",
+      "p2": "I run 16 scheduled agents and serve models locally with vLLM and llama-swap. I’ve worked in technology for 16 years, including 12 in software development, with computer vision since 2020 and LLMs since 2023. I hold a B.Sc. in Computer Science from FMU in Brazil."
     },
     "skills": {
       "eyebrow": "Technical focus",
-      "title": "Skills",
-      "sub": "Technologies used in professional work and inspectable projects.",
+      "title": "From voice input to model inference",
+      "sub": "I use Python to build services and evaluate models, C++ for imaging software and TypeScript for developer tools.",
       "core": "Areas of work",
       "stack": "Stack & tools",
-      "xr": "XR & platforms"
+      "xr": "Platforms and devices"
     },
     "exp": {
       "eyebrow": "Career",
       "title": "Experience",
-      "sub": "Medical software, applied AI, computer vision and interactive products."
+      "sub": "My work in applied AI spans voice conversations, medical imaging and computer vision on mobile devices."
     },
     "proj": {
       "eyebrow": "Selected work",
-      "title": "Projects & products",
-      "sub": "Public code, released products and work in development, with each project’s current scope described below."
+      "title": "Applied AI in practice",
+      "sub": "Try a cost analysis on sample data, inspect the rules behind a model ranking or follow a bug from reproduction to fix.",
+      "other": "More work in games, XR and software"
     },
     "awards": {
       "eyebrow": "Earlier projects",
@@ -871,19 +917,21 @@ const T = {
     },
     "res": {
       "eyebrow": "Choose a focus",
-      "title": "Résumés",
-      "sub": "Three focused résumés, each available in English, French and Brazilian Portuguese.",
-      "dl": "Download"
+      "title": "Applied AI résumé",
+      "sub": "Download my résumé for voice AI, LLM infrastructure and developer tools.",
+      "dl": "Download",
+      "other": "Game development and Unity résumés"
     },
     "contact": {
       "eyebrow": "Get in touch",
-      "title": "Let's build",
-      "title2": "useful software.",
-      "sub": "I’m interested in senior engineering roles in voice AI, model infrastructure and developer tools.",
+      "title": "Hiring for",
+      "title2": "applied AI?",
+      "sub": "I’m based in Montréal and open to senior roles in Canada and remote contracts with international teams. I’d love to hear what you’re building in voice AI, agent reliability or LLM infrastructure.",
       "loc": "📍 Montréal, Canada"
     },
     "footer": {
-      "hint": "psst… try the Konami code ↑↑↓↓←→←→BA"
+      "hint": "psst… try the Konami code ↑↑↓↓←→←→BA",
+      "focus": "Voice AI · LLM infrastructure"
     },
     "toast": {
       "a": "Achievement unlocked",
@@ -895,7 +943,7 @@ const T = {
   "fr": {
     "meta": {
       "title": "Fernando Silva da Luz · Développeur senior en IA appliquée",
-      "description": "Agents vocaux, inférence locale et outils libres de Fernando Silva da Luz à Montréal. Découvrez CrimeTrip, AgentFare et AI Pulse."
+      "description": "Fernando Silva da Luz, développeur senior en IA appliquée à Montréal. Agents vocaux, inférence locale et fiabilité des agents. Projets, code libre et CV."
     },
     "nav": {
       "about": "À propos",
@@ -908,9 +956,9 @@ const T = {
     },
     "hero": {
       "hi": "Bonjour, je suis",
-      "lead": "J’ai développé le système vocal de CrimeTrip, un jeu sur iOS et Android installé plus de 10 000 fois. Aujourd’hui, je crée des outils pour détecter les échecs des agents, choisir les modèles à exécuter localement et estimer le coût de chaque session.",
-      "cta1": "Voir les projets",
-      "cta2": "CV (PDF)",
+      "lead": "Je développe des agents vocaux et l’infrastructure qui les fait fonctionner. J’ai livré le système vocal de CrimeTrip sur iOS et Android. L’application a dépassé 10 000 installations. Aujourd’hui, je travaille sur l’inférence locale des LLM, la fiabilité des agents et leurs coûts.",
+      "cta1": "Voir les projets d’IA",
+      "cta2": "CV en IA appliquée (PDF)",
       "badges": [
         "IA appliquée",
         "Python · C++ · TypeScript",
@@ -919,11 +967,11 @@ const T = {
       "typed": [
         "Développeur senior en IA appliquée"
       ],
-      "focusKicker": "Exemples de réalisation",
+      "focusKicker": "Dans les coulisses",
       "focus1Title": "CrimeTrip · IA vocale",
-      "focus1Text": "Comment interroger un personnage à voix haute et entendre sa réponse parmi 15 voix.",
+      "focus1Text": "Le joueur pose sa question à voix haute. Mon service vérifie la réponse et la lit avec la voix du personnage.",
       "focus2Title": "Hermes · Routage de modèles",
-      "focus2Text": "J’ai reproduit un bogue où la lecture de métadonnées changeait le modèle en service.",
+      "focus2Text": "J’ai reproduit un bogue qui changeait le modèle en service lors de la lecture des métadonnées.",
       "focus3Title": "AgentFare · Essayer la démo",
       "focus3Text": "Estimez le coût de 45 sessions fictives de programmation sans partager vos journaux."
     },
@@ -947,27 +995,28 @@ const T = {
     ],
     "about": {
       "eyebrow": "Parcours",
-      "title": "À propos",
-      "p1": "Je travaille en technologie depuis 16 ans, dont 12 en développement logiciel. Je travaille sur la vision par ordinateur depuis 2020 et sur les systèmes à base de grands modèles de langage depuis 2023. Je développe des services Python, des applications C++ et des outils pour les agents.",
-      "p2": "Je suis titulaire d’un baccalauréat en informatique de Faculdades Metropolitanas Unidas (FMU), obtenu en juin 2024. En parallèle de mon activité professionnelle, je développe VEKARRA et des outils publics, dont AI-Pulse et AgentFare."
+      "title": "Comment je développe des systèmes d’IA",
+      "p1": "Quand la consommation de jetons a bondi dans CrimeTrip, j’ai examiné les requêtes, limité les nouvelles tentatives et suivi la latence et les coûts. C’est ce qui me passionne en IA appliquée. Que se passe-t-il quand la conversation dévie, qu’un modèle change ou qu’une requête échoue ?",
+      "p2": "J’exploite 16 agents à exécution planifiée et je sers des modèles localement avec vLLM et llama-swap. Sur mes 16 ans en technologie, j’en ai passé 12 en développement logiciel. Je travaille en vision par ordinateur depuis 2020 et avec les LLM depuis 2023. J’ai un baccalauréat en informatique de la FMU au Brésil."
     },
     "skills": {
       "eyebrow": "Domaines techniques",
-      "title": "Compétences",
-      "sub": "Technologies utilisées dans mon travail et dans des projets consultables.",
+      "title": "De la voix à l’inférence",
+      "sub": "J’utilise Python pour les services et l’évaluation de modèles, C++ pour l’imagerie et TypeScript pour les outils de développement.",
       "core": "Domaines de travail",
       "stack": "Stack et outils",
-      "xr": "RX et plateformes"
+      "xr": "Plateformes et appareils"
     },
     "exp": {
       "eyebrow": "Parcours professionnel",
       "title": "Expérience",
-      "sub": "Logiciels médicaux, IA appliquée, vision par ordinateur et produits interactifs."
+      "sub": "Mon travail en IA appliquée couvre les conversations vocales, l’imagerie médicale et la vision par ordinateur sur mobile."
     },
     "proj": {
       "eyebrow": "Sélection de travaux",
-      "title": "Projets et produits",
-      "sub": "Code public, produits livrés et travaux en développement ; leur périmètre actuel est précisé ci-dessous."
+      "title": "L’IA appliquée en pratique",
+      "sub": "Analysez les coûts avec des données fictives, examinez les règles de classement des modèles ou suivez le parcours d’un bogue jusqu’au correctif.",
+      "other": "Autres projets en jeux, en réalité étendue et en logiciel"
     },
     "awards": {
       "eyebrow": "Projets antérieurs",
@@ -976,19 +1025,21 @@ const T = {
     },
     "res": {
       "eyebrow": "Choisir un profil",
-      "title": "CV",
-      "sub": "Trois CV ciblés, chacun disponible en anglais, français et portugais brésilien.",
-      "dl": "Télécharger"
+      "title": "CV en IA appliquée",
+      "sub": "Téléchargez mon CV pour les postes en IA vocale, en infrastructure de LLM et en outils de développement.",
+      "dl": "Télécharger",
+      "other": "CV en jeux vidéo et en développement Unity"
     },
     "contact": {
-      "eyebrow": "Contact",
-      "title": "Créons des logiciels",
-      "title2": "utiles.",
-      "sub": "Je m’intéresse aux postes de développement senior en IA vocale, en infrastructure de modèles et en outils de développement.",
+      "eyebrow": "Me joindre",
+      "title": "Vous recrutez en",
+      "title2": "IA appliquée ?",
+      "sub": "Je suis à Montréal et je m’intéresse aux postes seniors au Canada et aux mandats à distance avec des équipes internationales. Parlons de vos projets en IA vocale, en fiabilité des agents ou en infrastructure de LLM.",
       "loc": "📍 Montréal, Canada"
     },
     "footer": {
-      "hint": "psst… essayez le code Konami ↑↑↓↓←→←→BA"
+      "hint": "psst… essayez le code Konami ↑↑↓↓←→←→BA",
+      "focus": "IA vocale · Infrastructure de LLM"
     },
     "toast": {
       "a": "Succès débloqué",
@@ -1000,7 +1051,7 @@ const T = {
   "ptbr": {
     "meta": {
       "title": "Fernando Silva da Luz · Engenheiro sênior de IA aplicada",
-      "description": "Agentes de voz, inferência local e ferramentas de código aberto de Fernando Silva da Luz em Montréal. Conheça CrimeTrip, AgentFare e AI Pulse."
+      "description": "Fernando Silva da Luz, engenheiro sênior de IA aplicada em Montréal. Agentes de voz, inferência de LLMs e confiabilidade de agentes. Projetos, código e currículo."
     },
     "nav": {
       "about": "Sobre",
@@ -1013,9 +1064,9 @@ const T = {
     },
     "hero": {
       "hi": "Oi, eu sou o",
-      "lead": "Desenvolvi o sistema de voz do CrimeTrip, um jogo para iOS e Android com mais de 10 mil instalações. Hoje crio ferramentas para detectar falhas em agentes, escolher modelos para inferência local e estimar o custo de cada sessão.",
-      "cta1": "Ver projetos",
-      "cta2": "Currículos (PDF)",
+      "lead": "Desenvolvo agentes de voz e a infraestrutura que os mantém em operação. Criei o sistema de voz do CrimeTrip para iOS e Android. O app passou de 10 mil instalações. Hoje trabalho com inferência local de LLMs, confiabilidade de agentes e custos.",
+      "cta1": "Ver projetos de IA",
+      "cta2": "Currículo de IA (PDF)",
       "badges": [
         "IA aplicada",
         "Python · C++ · TypeScript",
@@ -1024,11 +1075,11 @@ const T = {
       "typed": [
         "Engenheiro sênior de IA aplicada"
       ],
-      "focusKicker": "Exemplos de engenharia",
+      "focusKicker": "Por dentro dos projetos",
       "focus1Title": "CrimeTrip · IA de voz",
-      "focus1Text": "Como o jogador interroga uma personagem em voz alta e ouve a resposta em uma de 15 vozes.",
+      "focus1Text": "O jogador faz a pergunta em voz alta. Meu serviço verifica a resposta e a reproduz na voz do personagem.",
       "focus2Title": "Hermes · Roteamento de modelos",
-      "focus2Text": "Reproduzi uma falha em que uma consulta aos metadados trocava o modelo em uso.",
+      "focus2Text": "Reproduzi uma falha em que uma consulta de metadados trocava o modelo que atendia às requisições.",
       "focus3Title": "AgentFare · Testar a demonstração",
       "focus3Text": "Explore o custo de 45 sessões fictícias de programação sem compartilhar seus dados."
     },
@@ -1052,27 +1103,28 @@ const T = {
     ],
     "about": {
       "eyebrow": "Trajetória",
-      "title": "Sobre",
-      "p1": "Tenho 16 anos de experiência em tecnologia, 12 deles como desenvolvedor de software. Trabalho com visão computacional desde 2020 e com sistemas de LLM desde 2023. Desenvolvo serviços em Python, aplicações em C++ e ferramentas para integrar agentes aos fluxos de trabalho.",
-      "p2": "Sou bacharel em Ciência da Computação pelas Faculdades Metropolitanas Unidas (FMU), com conclusão em junho de 2024. Paralelamente ao trabalho, desenvolvo VEKARRA e ferramentas públicas, incluindo AI-Pulse e AgentFare."
+      "title": "Como trabalho com sistemas de IA",
+      "p1": "Quando o consumo de tokens disparou no CrimeTrip, investiguei as requisições, limitei as novas tentativas e passei a acompanhar latência e custo. Essa é a parte da IA aplicada que mais me interessa. O que acontece quando uma conversa sai do roteiro, o modelo muda ou uma requisição falha?",
+      "p2": "Mantenho 16 agentes com execuções agendadas e rodo modelos localmente com vLLM e llama-swap. São 16 anos em tecnologia, 12 deles em desenvolvimento de software. Trabalho com visão computacional desde 2020 e com LLMs desde 2023. Sou bacharel em Ciência da Computação pela FMU."
     },
     "skills": {
       "eyebrow": "Foco técnico",
-      "title": "Competências",
-      "sub": "Tecnologias utilizadas no trabalho profissional e em projetos que podem ser examinados.",
+      "title": "Da voz à inferência",
+      "sub": "Uso Python para criar serviços e avaliar modelos, C++ para processamento de imagens e TypeScript para ferramentas de desenvolvimento.",
       "core": "Áreas de atuação",
       "stack": "Stack e ferramentas",
-      "xr": "RX e plataformas"
+      "xr": "Plataformas e dispositivos"
     },
     "exp": {
       "eyebrow": "Carreira",
       "title": "Experiência",
-      "sub": "Software médico, IA aplicada, visão computacional e produtos interativos."
+      "sub": "Minha experiência em IA aplicada inclui conversas por voz, imagens médicas e visão computacional em dispositivos móveis."
     },
     "proj": {
       "eyebrow": "Trabalhos selecionados",
-      "title": "Projetos e produtos",
-      "sub": "Código público, produtos lançados e trabalhos em desenvolvimento, com o escopo atual de cada projeto descrito abaixo."
+      "title": "IA aplicada na prática",
+      "sub": "Teste a análise de custos com dados fictícios, confira os critérios de comparação de modelos ou acompanhe uma falha da reprodução à correção.",
+      "other": "Outros projetos de jogos, XR e software"
     },
     "awards": {
       "eyebrow": "Projetos anteriores",
@@ -1081,19 +1133,21 @@ const T = {
     },
     "res": {
       "eyebrow": "Escolha um foco",
-      "title": "Currículos",
-      "sub": "Três currículos direcionados, cada um disponível em inglês, francês e português brasileiro.",
-      "dl": "Baixar"
+      "title": "Currículo de IA aplicada",
+      "sub": "Baixe meu currículo para vagas de IA de voz, infraestrutura de LLMs e ferramentas de desenvolvimento.",
+      "dl": "Baixar",
+      "other": "Currículos de jogos e Unity"
     },
     "contact": {
       "eyebrow": "Contato",
-      "title": "Vamos criar",
-      "title2": "software útil.",
-      "sub": "Tenho interesse em vagas sênior de IA de voz, infraestrutura de modelos e ferramentas para desenvolvedores.",
+      "title": "Seu time trabalha com",
+      "title2": "IA aplicada?",
+      "sub": "Moro em Montréal e tenho interesse em posições sênior no Canadá e contratos remotos com equipes internacionais. Vamos conversar sobre o que vocês estão construindo em voz, confiabilidade de agentes ou infraestrutura de LLMs.",
       "loc": "📍 Montréal, Canada"
     },
     "footer": {
-      "hint": "psiu… tente o código Konami ↑↑↓↓←→←→BA"
+      "hint": "psiu… tente o código Konami ↑↑↓↓←→←→BA",
+      "focus": "IA de voz · Infraestrutura de LLMs"
     },
     "toast": {
       "a": "Conquista desbloqueada",
@@ -1113,6 +1167,8 @@ function applyI18n(){
   const t = T[LANG];
   document.documentElement.lang = LANG==="ptbr"?"pt-BR":LANG;
   document.title = t.meta.title;
+  $("#aiDownload").href = `assets/resumes/Fernando_Silva_da_Luz_SoftwareDev_${RESUME_LANG[LANG]}.pdf`;
+  $("#aiDownload").hreflang = document.documentElement.lang;
   $("#menuBtn").setAttribute("aria-label",t.menu);
   document.querySelector('meta[name="description"]').content = t.meta.description;
   document.querySelectorAll("[data-i]").forEach(el=>{
@@ -1137,18 +1193,22 @@ function applyI18n(){
     const bi = FEATURED_PROJECTS.indexOf(typeof b.n === "string" ? b.n : "");
     return (ai < 0 ? FEATURED_PROJECTS.length : ai) - (bi < 0 ? FEATURED_PROJECTS.length : bi);
   });
-  $("#projGrid").innerHTML = orderedProjects.map(p=>{
+  const cards = orderedProjects.map(p=>{
     const go = p.more ? "★ GitHub" : "▶ "+(p.cta ? val(p.cta,LANG) : ({en:"View project",fr:"Voir le projet",ptbr:"Ver projeto"})[LANG]);
     return `<a class="card" href="${p.link}" target="_blank" rel="noopener"><div class="pn">${val(p.n,LANG)}</div><div class="pt">${p.t}</div><p>${val(p.d,LANG)}</p><span class="go ${p.more?'dim':''}">${go}<span class="arw">→</span></span></a>`;
-  }).join("");
+  });
+  $("#projGrid").innerHTML = cards.slice(0,FEATURED_PROJECTS.length).join("");
+  $("#otherGrid").innerHTML = cards.slice(FEATURED_PROJECTS.length).join("");
   // awards
   $("#awardGrid").innerHTML = AWARDS.map(a=>`<div class="aw"><span class="medal ${a.g?'g':'s'}">${a.p}</span><div class="txt"><b>${val(a.n,LANG)}</b><span>${val(a.loc,LANG)}</span></div></div>`).join("");
   // resumes
   const langs = ["en","fr","ptbr"];
-  $("#resGrid").innerHTML = RESUMES.map(r=>{
+  const resumes = RESUMES.map(r=>{
     const dls = langs.map(l=>`<a href="assets/resumes/Fernando_Silva_da_Luz_${r.key}_${RESUME_LANG[l]}.pdf" download aria-label="${val(r.h,LANG)} · PDF · ${RESUME_LANG[l]}" hreflang="${l==='ptbr'?'pt-BR':l}" class="${l===LANG?'act':''}">${l==="ptbr"?"PT":l.toUpperCase()}</a>`).join("");
     return `<div class="res"><div class="ic">${r.ic}</div><h3>${val(r.h,LANG)}</h3><div class="rs">${val(r.s,LANG)}</div><div class="dl">${dls}</div></div>`;
-  }).join("");
+  });
+  $("#aiResume").innerHTML = resumes[0];
+  $("#resGrid").innerHTML = resumes.slice(1).join("");
   startTyping();
 }
 
@@ -1200,8 +1260,6 @@ document.addEventListener("mousemove",e=>{
 let toastT=null;
 function toast(msg){ $("#toastMsg").textContent=msg; $("#toast").classList.add("show");
   clearTimeout(toastT); toastT=setTimeout(()=>$("#toast").classList.remove("show"),4200); }
-let scrolled=false;
-window.addEventListener("scroll",()=>{ if(!scrolled && window.scrollY>400){ scrolled=true; toast(T[LANG].toast.scroll);} },{passive:true});
 
 /* konami */
 const seq=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
